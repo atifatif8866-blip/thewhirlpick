@@ -4,6 +4,8 @@ Options -Indexes
 DirectoryIndex index.html
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# Block access to the Git folder (Hostinger Git deploy)
+RewriteRule (^|/)\.git(/|$) - [F,L]
 # Force HTTPS
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
