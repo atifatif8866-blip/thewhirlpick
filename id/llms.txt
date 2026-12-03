@@ -1,0 +1,12 @@
+# Whirlpick (Bahasa Indonesia)
+
+> Roda putar online gratis untuk memilih pemenang secara acak. Masukkan nama, hadiah, atau pilihan, putar roda dan dapatkan pemenang acak. Bisa di HP dan komputer, tanpa daftar.
+
+- [Roda pengacak nama](https://thewhirlpick.com/id/)
+- [Undian nama](https://thewhirlpick.com/id/random-name-picker/)
+- [Roda keberuntungan](https://thewhirlpick.com/id/lucky-wheel/)
+- [Roda ya atau tidak](https://thewhirlpick.com/id/yes-or-no-wheel/)
+- [Roda angka acak](https://thewhirlpick.com/id/random-number-wheel/)
+- [Pembagi tim](https://thewhirlpick.com/id/team-picker/)
+- [Roda huruf](https://thewhirlpick.com/id/letter-wheel/)
+- [Roda truth or dare](https://thewhirlpick.com/id/truth-or-dare-wheel/)

@@ -1,0 +1,40 @@
+# Whirlpick (thewhirlpick.com)
+
+> Free random-choice tools that run in the browser: spinning wheels and name pickers in 11 languages. The stopping position is drawn with crypto.getRandomValues() (W3C Web Cryptography API); weighted chance = weight / sum of weights; team splits and multi-name draws use the Fisher-Yates (Durstenfeld 1964) shuffle. Up to 1,000 entries per wheel, up to 4 wheels at once. No sign-up; entries never leave the device.
+
+## Tools
+- [Spin the Wheel](https://thewhirlpick.com/): Build a wheel from any list, add weights, spin up to four wheels at once.
+- [Name Wheel](https://thewhirlpick.com/name-wheel/): Put names on a wheel and spin to choose one person.
+- [Random Name Picker](https://thewhirlpick.com/random-name-picker/): Draw one or several names from a list, with no repeats.
+- [Lucky Wheel](https://thewhirlpick.com/lucky-wheel/): Set prizes and odds, see each chance, and spin for a prize.
+- [Random Number Wheel](https://thewhirlpick.com/random-number-wheel/): Choose a range and a step, then spin for a random number.
+- [Color Wheel](https://thewhirlpick.com/color-wheel/): Spin for a random colour; each slice is painted in its colour.
+- [Decision Wheel](https://thewhirlpick.com/decision-wheel/): Put your options on the wheel and let it decide.
+- [Raffle Wheel](https://thewhirlpick.com/raffle-wheel/): Draw one or several raffle winners, with tickets as weights.
+- [Mystery Wheel](https://thewhirlpick.com/mystery-wheel/): Hide what is on the wheel until it stops.
+- [Yes or No Wheel](https://thewhirlpick.com/yes-or-no-wheel/): Let the wheel answer any yes-or-no question.
+- [Team Picker](https://thewhirlpick.com/team-picker/): Split a list of names into random, fair teams.
+- [Letter Wheel](https://thewhirlpick.com/letter-wheel/): Spin for a random letter for games and lessons.
+- [Truth or Dare Wheel](https://thewhirlpick.com/truth-or-dare-wheel/): Spin for a random truth question or dare.
+
+## Categories
+- [Wheel Spinners](https://thewhirlpick.com/wheel-spinners/)
+- [Name Pickers](https://thewhirlpick.com/name-pickers/)
+
+## About
+- [About and testing method](https://thewhirlpick.com/about/)
+- [Contact](https://thewhirlpick.com/contact/)
+
+## Languages
+- [العربية](https://thewhirlpick.com/ar/)
+- [اردو](https://thewhirlpick.com/ur/)
+- [हिन्दी](https://thewhirlpick.com/hi/)
+- [Español](https://thewhirlpick.com/es/)
+- [Français](https://thewhirlpick.com/fr/)
+- [Deutsch](https://thewhirlpick.com/de/)
+- [Português](https://thewhirlpick.com/pt/)
+- [Bahasa Indonesia](https://thewhirlpick.com/id/)
+- [Türkçe](https://thewhirlpick.com/tr/)
+- [Русский](https://thewhirlpick.com/ru/)
+- [Tiếng Việt](https://thewhirlpick.com/vi/)
+- [Nederlands](https://thewhirlpick.com/nl/)

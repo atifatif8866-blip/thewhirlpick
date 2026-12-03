@@ -1,0 +1,12 @@
+# Whirlpick (Tiếng Việt)
+
+> Vòng quay may mắn online miễn phí. Nhập tên, phần thưởng hoặc lựa chọn, quay và nhận kết quả ngẫu nhiên. Dùng được trên điện thoại và máy tính, không cần đăng ký.
+
+- [Vòng quay may mắn](https://thewhirlpick.com/vi/)
+- [Bốc thăm tên](https://thewhirlpick.com/vi/random-name-picker/)
+- [Vòng quay trúng thưởng](https://thewhirlpick.com/vi/lucky-wheel/)
+- [Vòng quay Có hay Không](https://thewhirlpick.com/vi/yes-or-no-wheel/)
+- [Vòng quay số](https://thewhirlpick.com/vi/random-number-wheel/)
+- [Chia đội](https://thewhirlpick.com/vi/team-picker/)
+- [Vòng quay chữ cái](https://thewhirlpick.com/vi/letter-wheel/)
+- [Vòng quay Thật hay Thách](https://thewhirlpick.com/vi/truth-or-dare-wheel/)

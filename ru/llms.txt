@@ -1,0 +1,12 @@
+# Whirlpick (Русский)
+
+> Бесплатное онлайн-колесо для случайного выбора победителя. Введите имена, призы или варианты, крутите колесо и получите случайного победителя. Работает на телефоне и компьютере, без регистрации.
+
+- [Колесо имён](https://thewhirlpick.com/ru/)
+- [Жеребьёвка имён](https://thewhirlpick.com/ru/random-name-picker/)
+- [Колесо удачи](https://thewhirlpick.com/ru/lucky-wheel/)
+- [Колесо «да или нет»](https://thewhirlpick.com/ru/yes-or-no-wheel/)
+- [Колесо случайных чисел](https://thewhirlpick.com/ru/random-number-wheel/)
+- [Деление на команды](https://thewhirlpick.com/ru/team-picker/)
+- [Колесо букв](https://thewhirlpick.com/ru/letter-wheel/)
+- [Колесо «правда или действие»](https://thewhirlpick.com/ru/truth-or-dare-wheel/)

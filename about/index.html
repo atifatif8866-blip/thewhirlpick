@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Whirlpick – How Our Random Wheels Are Built</title>
+  <meta name="description" content="Who runs Whirlpick, how each wheel and picker is built and tested, where the methods come from, and our editorial policy. Meet the people behind it.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#6d28d9">
+  <link rel="canonical" href="https://thewhirlpick.com/about/">
+  <meta property="og:site_name" content="Whirlpick"><meta property="og:type" content="website"><meta property="og:title" content="About Whirlpick – How Our Random Wheels Are Built"><meta property="og:description" content="Who runs Whirlpick, how each wheel and picker is built and tested, where the methods come from, and our editorial policy. Meet the people behind it."><meta property="og:url" content="https://thewhirlpick.com/about/"><meta property="og:image" content="https://thewhirlpick.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="About Whirlpick – How Our Random Wheels Are Built"><meta name="twitter:description" content="Who runs Whirlpick, how each wheel and picker is built and tested, where the methods come from, and our editorial policy. Meet the people behind it."><meta name="twitter:image" content="https://thewhirlpick.com/og-image.jpg">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../site-config.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AboutPage", "@id": "https://thewhirlpick.com/about/#webpage", "url": "https://thewhirlpick.com/about/", "name": "About Whirlpick", "description": "Who runs Whirlpick, how each wheel and picker is built and tested, where the methods come from, and our editorial policy. Meet the people behind it.", "inLanguage": "en", "dateModified": "2026-11-16", "isPartOf": {"@type": "WebSite", "@id": "https://thewhirlpick.com/#website", "url": "https://thewhirlpick.com/", "name": "Whirlpick"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thewhirlpick.com/"}, {"@type": "ListItem", "position": 2, "name": "About Whirlpick", "item": "https://thewhirlpick.com/about/"}]}, {"@type": "Organization", "@id": "https://thewhirlpick.com/#organization", "name": "Whirlpick", "url": "https://thewhirlpick.com/", "logo": "https://thewhirlpick.com/icon-512.png"}]}</script>
+</head>
+<body class="info">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar"><a class="brand" href="../"><img src="../favicon.svg" alt="" width="28" height="28"> Whirlpick</a><a class="back" href="../">← Back to the wheel</a></header>
+  <main class="page" id="main">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">About Whirlpick</li></ol></nav>
+    <h1>About Whirlpick</h1>
+    <p>Whirlpick is a free collection of random-choice tools: spinning wheels and name pickers that help a group settle on one option fairly. It is built for teachers, streamers, teams, families and anyone who needs a fair, quick way to decide. The site is run by [OWNER NAME – set before launch].</p>
+    <h2>What the tools can do</h2>
+    <ul><li>Up to 1,000 entries per wheel, with shuffle, sort, remove duplicates and TXT/CSV import and export</li><li>Weighted entries (for example <code>Prize *3</code>) for unequal chances</li><li>Up to 4 wheels at once, each with its own list</li><li>Saved wheels, results history, six colour themes, dark and light mode, fullscreen</li><li>A built-in 10,000-spin fairness test</li><li>Stream mode for OBS and Streamlabs (<code>?stream=1</code>)</li><li>11 languages, including Arabic and Urdu</li></ul>
+    <h2>How the tools are built</h2><p>Every tool is plain JavaScript that runs in your browser, with no frameworks and no calls to outside servers. The stopping position of a wheel is drawn before the animation starts, so what you see is the wheel travelling to a result that is already decided.</p>
+    <h2>Where the methods come from</h2><ul><li><strong>Random numbers:</strong> <code>crypto.getRandomValues()</code> from the <a href="https://www.w3.org/TR/WebCryptoAPI/">W3C Web Cryptography API</a>.</li><li><strong>Weighted picks:</strong> chance = weight ÷ sum of all weights; each slice covers that share of the circle.</li><li><strong>Team splits and multi-name draws:</strong> the Fisher–Yates shuffle in the form published by Richard Durstenfeld (1964), <a href="https://doi.org/10.1145/364520.364540">"Algorithm 235: Random permutation"</a>, Communications of the ACM 7(7), p. 420.</li></ul>
+    <h2>How the tools are tested</h2><p>Before each release, automated browser checks run on every tool: spinning, weights, number ranges, team splits, multi-name draws, share links and the cookie settings, on both phone and desktop screen sizes. We also run the built-in fairness test, which replays 10,000 spins and compares each entry's actual share with its expected share. A tool that fails a check is not published until it is fixed.</p>
+    <h2>Editorial policy</h2><p>Numbers and limits quoted in our guides come from the tools' own tested behaviour or from a named source. We do not publish statistics we cannot trace. Pages show the date they were last updated, and corrections can be sent through the <a href="../contact/">contact page</a>.</p>
+    <h2 id="author">Author and editor</h2><p><strong>Whirlpick Editorial Team</strong>, led by [OWNER NAME – set before launch], writes and maintains the tools and guides on this site.</p>
+    <p>Start with the <a href="../">spin the wheel</a> tool, or browse the <a href="../wheel-spinners/">wheel spinners</a> and <a href="../name-pickers/">name pickers</a>.</p>
+    <p class="small">Last updated: <time datetime="2026-11-16">November 16, 2026</time></p>
+  </main>
+  <footer class="footer"><span>© 2026 Whirlpick</span><a href="../">Spin the Wheel</a><a href="../name-wheel/">Name Wheel</a><a href="../random-name-picker/">Random Name Picker</a><a href="../lucky-wheel/">Lucky Wheel</a><a href="../random-number-wheel/">Random Number Wheel</a><a href="../color-wheel/">Color Wheel</a><a href="../decision-wheel/">Decision Wheel</a><a href="../raffle-wheel/">Raffle Wheel</a><a href="../mystery-wheel/">Mystery Wheel</a><a href="../yes-or-no-wheel/">Yes or No Wheel</a><a href="../team-picker/">Team Picker</a><a href="../letter-wheel/">Letter Wheel</a><a href="../truth-or-dare-wheel/">Truth or Dare Wheel</a><a href="../wheel-spinners/">Wheel Spinners</a><a href="../name-pickers/">Name Pickers</a><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy-policy/">Privacy</a><a href="../cookie-policy/">Cookie Policy</a><a href="../terms/">Terms</a><a href="../sitemap/">Sitemap</a><a href="../cookie-policy/" data-cookie-settings>Cookie settings</a><a href="../cookie-policy/" data-do-not-sell class="dns-link" hidden>Do Not Sell or Share My Personal Information</a></footer>
+  <script src="../site.js" defer></script>
+</body>
+</html>

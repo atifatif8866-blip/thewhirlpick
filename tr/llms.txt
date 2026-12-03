@@ -1,0 +1,12 @@
+# Whirlpick (Türkçe)
+
+> Rastgele kazanan seçen ücretsiz online çark. İsimleri, ödülleri veya seçenekleri yazın, çarkı çevirin ve rastgele bir kazanan alın. Telefonda ve bilgisayarda, üyelik olmadan.
+
+- [İsim seçme çarkı](https://thewhirlpick.com/tr/)
+- [İsim çekilişi](https://thewhirlpick.com/tr/random-name-picker/)
+- [Şans çarkı](https://thewhirlpick.com/tr/lucky-wheel/)
+- [Evet mi hayır mı çarkı](https://thewhirlpick.com/tr/yes-or-no-wheel/)
+- [Rastgele sayı çarkı](https://thewhirlpick.com/tr/random-number-wheel/)
+- [Takım oluşturucu](https://thewhirlpick.com/tr/team-picker/)
+- [Harf çarkı](https://thewhirlpick.com/tr/letter-wheel/)
+- [Doğruluk mu cesaret mi çarkı](https://thewhirlpick.com/tr/truth-or-dare-wheel/)

@@ -1,0 +1,12 @@
+# Whirlpick (العربية)
+
+> عجلة دوّارة مجانية لاختيار فائز عشوائي. أدخل الأسماء أو الجوائز أو الخيارات، أدر العجلة واحصل على فائز عشوائي. تعمل على الهاتف والكمبيوتر بدون تسجيل.
+
+- [عجلة اختيار الأسماء](https://thewhirlpick.com/ar/)
+- [سحب أسماء عشوائي](https://thewhirlpick.com/ar/random-name-picker/)
+- [عجلة الجوائز](https://thewhirlpick.com/ar/lucky-wheel/)
+- [عجلة نعم أو لا](https://thewhirlpick.com/ar/yes-or-no-wheel/)
+- [عجلة الأرقام العشوائية](https://thewhirlpick.com/ar/random-number-wheel/)
+- [مقسّم الفرق](https://thewhirlpick.com/ar/team-picker/)
+- [عجلة الحروف](https://thewhirlpick.com/ar/letter-wheel/)
+- [عجلة صراحة أم جرأة](https://thewhirlpick.com/ar/truth-or-dare-wheel/)

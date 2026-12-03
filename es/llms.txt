@@ -1,0 +1,12 @@
+# Whirlpick (Español)
+
+> Ruleta online gratis para elegir un ganador al azar. Escribe nombres, premios u opciones, gira la ruleta y obtén un ganador aleatorio. Funciona en móvil y ordenador, sin registro.
+
+- [Ruleta de nombres](https://thewhirlpick.com/es/)
+- [Sorteo de nombres](https://thewhirlpick.com/es/random-name-picker/)
+- [Ruleta de la suerte](https://thewhirlpick.com/es/lucky-wheel/)
+- [Ruleta de sí o no](https://thewhirlpick.com/es/yes-or-no-wheel/)
+- [Ruleta de números](https://thewhirlpick.com/es/random-number-wheel/)
+- [Generador de equipos](https://thewhirlpick.com/es/team-picker/)
+- [Ruleta de letras](https://thewhirlpick.com/es/letter-wheel/)
+- [Ruleta de verdad o reto](https://thewhirlpick.com/es/truth-or-dare-wheel/)

@@ -1,0 +1,12 @@
+# Whirlpick (Português)
+
+> Roleta online grátis para sortear um vencedor. Digite nomes, prêmios ou opções, gire a roleta e receba um vencedor aleatório. Funciona no celular e no computador, sem cadastro.
+
+- [Roleta de nomes](https://thewhirlpick.com/pt/)
+- [Sorteio de nomes](https://thewhirlpick.com/pt/random-name-picker/)
+- [Roleta da sorte](https://thewhirlpick.com/pt/lucky-wheel/)
+- [Roleta de sim ou não](https://thewhirlpick.com/pt/yes-or-no-wheel/)
+- [Roleta de números](https://thewhirlpick.com/pt/random-number-wheel/)
+- [Sorteador de times](https://thewhirlpick.com/pt/team-picker/)
+- [Roleta de letras](https://thewhirlpick.com/pt/letter-wheel/)
+- [Roleta verdade ou desafio](https://thewhirlpick.com/pt/truth-or-dare-wheel/)

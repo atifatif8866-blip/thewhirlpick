@@ -1,0 +1,12 @@
+# Whirlpick (Deutsch)
+
+> Kostenloses Online-Glücksrad, das einen zufälligen Gewinner auswählt. Namen, Preise oder Optionen eingeben, Rad drehen und Gewinner erhalten. Für Handy und Computer, ohne Anmeldung.
+
+- [Namen-Glücksrad](https://thewhirlpick.com/de/)
+- [Namen auslosen](https://thewhirlpick.com/de/random-name-picker/)
+- [Glücksrad](https://thewhirlpick.com/de/lucky-wheel/)
+- [Ja-oder-Nein-Rad](https://thewhirlpick.com/de/yes-or-no-wheel/)
+- [Zufallszahlen-Rad](https://thewhirlpick.com/de/random-number-wheel/)
+- [Team-Generator](https://thewhirlpick.com/de/team-picker/)
+- [Buchstaben-Rad](https://thewhirlpick.com/de/letter-wheel/)
+- [Wahrheit-oder-Pflicht-Rad](https://thewhirlpick.com/de/truth-or-dare-wheel/)

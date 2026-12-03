@@ -1,0 +1,12 @@
+# Whirlpick (Français)
+
+> Roue en ligne gratuite pour tirer un gagnant au sort. Saisissez des noms, des lots ou des choix, faites tourner la roue et obtenez un gagnant aléatoire. Sur mobile et ordinateur, sans inscription.
+
+- [Roue des prénoms](https://thewhirlpick.com/fr/)
+- [Tirage au sort de noms](https://thewhirlpick.com/fr/random-name-picker/)
+- [Roue de la chance](https://thewhirlpick.com/fr/lucky-wheel/)
+- [Roue oui ou non](https://thewhirlpick.com/fr/yes-or-no-wheel/)
+- [Roue des nombres](https://thewhirlpick.com/fr/random-number-wheel/)
+- [Générateur d'équipes](https://thewhirlpick.com/fr/team-picker/)
+- [Roue des lettres](https://thewhirlpick.com/fr/letter-wheel/)
+- [Roue action ou vérité](https://thewhirlpick.com/fr/truth-or-dare-wheel/)
