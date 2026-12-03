@@ -327,3 +327,11 @@ button.cc-link { background: transparent; border: 2px solid transparent; color: 
 body.fs .page-h1, body.stream .page-h1 { display: none; }
 .card .card-t { font-size: 1.05rem; font-weight: 700; margin: 0 0 4px; color: var(--text); }
 .seo > h2:first-of-type { margin-top: .6em; }
+/* ---------- blog ---------- */
+.page pre { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; overflow-x: auto; line-height: 1.5; }
+.page pre code { background: none; padding: 0; }
+.page figure { margin: 16px 0; }
+.page figure img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+.page h3 { font-size: 1.08rem; margin-top: 1.3em; }
+.blog-cta { text-align: center; margin: 24px 0; }
+.page .blog-cta a.btn-link { color: #fff; }

@@ -2014,4 +2014,24 @@
   <url><loc>https://thewhirlpick.com/cookie-policy/</loc><lastmod>2026-11-17</lastmod><priority>0.3</priority></url>
   <url><loc>https://thewhirlpick.com/terms/</loc><lastmod>2026-11-17</lastmod><priority>0.3</priority></url>
   <url><loc>https://thewhirlpick.com/sitemap/</loc><lastmod>2026-11-17</lastmod><priority>0.3</priority></url>
+  <url>
+    <loc>https://thewhirlpick.com/blog/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://thewhirlpick.com/blog/spin-the-wheel-classroom-ideas/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://thewhirlpick.com/blog/fair-giveaway-winner-instagram-tiktok/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://thewhirlpick.com/blog/decision-fatigue-let-a-wheel-decide/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.6</priority>
+  </url>
 </urlset>
