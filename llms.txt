@@ -1,6 +1,6 @@
 # Whirlpick (thewhirlpick.com)
 
-> Free random-choice tools that run in the browser: spinning wheels and name pickers in 11 languages. The stopping position is drawn with crypto.getRandomValues() (W3C Web Cryptography API); weighted chance = weight / sum of weights; team splits and multi-name draws use the Fisher-Yates (Durstenfeld 1964) shuffle. Up to 1,000 entries per wheel, up to 4 wheels at once. No sign-up; entries never leave the device.
+> Free random-choice tools that run in the browser: spinning wheels and name pickers in 13 languages. The stopping position is drawn with crypto.getRandomValues() (W3C Web Cryptography API); weighted chance = weight / sum of weights; team splits and multi-name draws use the Fisher-Yates (Durstenfeld 1964) shuffle. Up to 1,000 entries per wheel, up to 4 wheels at once. No sign-up; entries never leave the device.
 
 ## Tools
 - [Spin the Wheel](https://thewhirlpick.com/): Build a wheel from any list, add weights, spin up to four wheels at once.
