@@ -140,7 +140,7 @@
     });
     if (CFG.showDoNotSell) [].forEach.call(document.querySelectorAll('.dns-link'), function (x) { x.hidden = false; });
     contact();
-    if (/[?&]stream=1/.test(location.search)) return;   // OBS / stream overlay: no banner
+    if (/[?&](stream|embed)=1/.test(location.search)) return;   // OBS overlay / embedded iframe: no banner
     if (CFG.consentRequired === false) { var all = {}; IDS.forEach(function (x) { all[x] = true; }); if (gpc) all.advertisement = false; apply(all); return; }
     var r = read(); if (r) { if (gpc) r.cats.advertisement = false; apply(r.cats); revisit(); } else banner();
   }
