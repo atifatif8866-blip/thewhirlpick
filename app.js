@@ -25,7 +25,7 @@
     embed: 'Embed', embedTitle: 'Embed this wheel on your website',
     embedHelp: 'Paste this code into your website, blog, Google Site or LMS. It shows the entries you have now.',
     embedSize: 'Size', embedSmall: 'Small', embedMedium: 'Medium', embedLarge: 'Large',
-    embedCopy: 'Copy code', embedCopied: 'Embed code copied!', close: 'Close', madeWith: 'Spin wheel by'
+    embedCopy: 'Copy code', embedGuide: 'Step-by-step help for WordPress, Google Sites, Wix, Notion and LMS →', embedCopied: 'Embed code copied!', close: 'Close', madeWith: 'Spin wheel by'
   };
   function t(key, vars) {
     let s = I18N[key] || EN[key] || key;
@@ -843,6 +843,7 @@
     modal.innerHTML = `<div class="modal-box embed-box">
       <p class="modal-label" id="embedLabel"></p>
       <p class="embed-help"></p>
+      <a class="embed-guide" target="_blank" rel="noopener"></a>
       <label class="embed-size"><span></span> <select id="embedSize">
         <option value="400"></option><option value="500" selected></option><option value="700"></option></select></label>
       <textarea id="embedCode" readonly rows="6" spellcheck="false"></textarea>
@@ -850,6 +851,9 @@
     </div>`;
     modal.querySelector('#embedLabel').textContent = t('embedTitle');
     modal.querySelector('.embed-help').textContent = t('embedHelp');
+    const guide = modal.querySelector('.embed-guide');
+    guide.href = location.origin + '/embed-spin-wheel/';
+    guide.textContent = t('embedGuide');
     modal.querySelector('.embed-size span').textContent = t('embedSize');
     const opts = modal.querySelectorAll('option');
     ['embedSmall', 'embedMedium', 'embedLarge'].forEach((k, i) => { opts[i].textContent = `${t(k)} (${opts[i].value}px)`; });
