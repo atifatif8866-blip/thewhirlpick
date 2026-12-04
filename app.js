@@ -21,7 +21,11 @@
     saved: 'Wheel saved', chooseFirst: 'Choose a saved wheel first', opened: 'Opened "{name}"',
     confirmDelete: 'Delete the saved wheel "{name}"?', imported: 'Imported {n} entries',
     noEntriesFile: 'No entries found in that file', tooLarge: 'File is too large (max 2 MB)',
-    nothingExport: 'Nothing to export', winnerLive: 'Winner: {name}', wheelN: 'Wheel {n}'
+    nothingExport: 'Nothing to export', winnerLive: 'Winner: {name}', wheelN: 'Wheel {n}',
+    embed: 'Embed', embedTitle: 'Embed this wheel on your website',
+    embedHelp: 'Paste this code into your website, blog, Google Site or LMS. It shows the entries you have now.',
+    embedSize: 'Size', embedSmall: 'Small', embedMedium: 'Medium', embedLarge: 'Large',
+    embedCopy: 'Copy code', embedCopied: 'Embed code copied!', close: 'Close', madeWith: 'Spin wheel by'
   };
   function t(key, vars) {
     let s = I18N[key] || EN[key] || key;
@@ -29,6 +33,8 @@
     return s;
   }
   // English home keeps the original key so existing visitors keep their wheels
+  // ?embed=1 : wheel shown inside an <iframe> on another site
+  const EMBED = new URLSearchParams(location.search).get('embed') === '1';
   const STORE_KEY = 'whirlpick:v1' + (LANG === 'en' ? '' : ':' + LANG) + (PAGE === 'home' ? '' : ':' + PAGE);
 
   const PALETTES = {
@@ -121,6 +127,7 @@
     return normalize(s);
   }
   function saveState() {
+    if (EMBED) return;   // embeds never overwrite the visitor's own saved wheel
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
   }
 
@@ -789,9 +796,85 @@
     else document.documentElement.removeAttribute('data-theme');
   }
 
+  // ---------- embed ----------
+  const SITE_NAME = 'Whirlpick';
+  function escAttr(v) {
+    return String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function pageName() {
+    const h = document.querySelector('.page-h1');
+    return ((h && h.textContent) || state.title || 'Spin the Wheel').split(':')[0].trim();
+  }
+  function setupEmbedMode() {
+    document.body.classList.add('stream', 'embed');
+    const robots = document.createElement('meta');
+    robots.name = 'robots'; robots.content = 'noindex, follow';
+    document.head.appendChild(robots);
+    const credit = document.createElement('a');
+    credit.className = 'embed-credit';
+    credit.href = location.origin + location.pathname;
+    credit.target = '_blank';
+    credit.rel = 'noopener';
+    credit.textContent = `🎡 ${t('madeWith')} ${SITE_NAME}`;
+    document.body.appendChild(credit);
+  }
+  function embedCode(size) {
+    const data = { t: state.title, w: state.wheels.slice(0, state.count).map((w) => w.entries) };
+    const page = location.origin + location.pathname;
+    const name = escAttr(pageName());
+    const h = Math.round(size * (state.count > 1 ? 0.75 : 1)) + 40;
+    return `<iframe src="${page}?embed=1#w=${encodeShare(data)}" title="${name}" width="${size}" height="${h}" ` +
+      `style="border:0;max-width:100%;" loading="lazy" allow="fullscreen"></iframe>\n` +
+      `<p style="font-size:13px;margin:4px 0 0;"><a href="${page}">${name}</a> by ${SITE_NAME}</p>`;
+  }
+  function setupEmbedButton() {
+    const share = $('btnShare');
+    if (!share || EMBED) return;
+    const btn = document.createElement('button');
+    btn.className = 'icon-btn'; btn.id = 'btnEmbed'; btn.type = 'button';
+    btn.title = t('embedTitle');
+    btn.innerHTML = '&lt;/&gt; <span></span>';
+    btn.querySelector('span').textContent = t('embed');
+    share.after(btn);
+
+    const modal = document.createElement('div');
+    modal.className = 'modal hidden'; modal.id = 'embedModal';
+    modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-labelledby', 'embedLabel');
+    modal.innerHTML = `<div class="modal-box embed-box">
+      <p class="modal-label" id="embedLabel"></p>
+      <p class="embed-help"></p>
+      <label class="embed-size"><span></span> <select id="embedSize">
+        <option value="400"></option><option value="500" selected></option><option value="700"></option></select></label>
+      <textarea id="embedCode" readonly rows="6" spellcheck="false"></textarea>
+      <div class="modal-actions"><button type="button" id="embedClose"></button><button type="button" class="primary" id="embedCopy"></button></div>
+    </div>`;
+    modal.querySelector('#embedLabel').textContent = t('embedTitle');
+    modal.querySelector('.embed-help').textContent = t('embedHelp');
+    modal.querySelector('.embed-size span').textContent = t('embedSize');
+    const opts = modal.querySelectorAll('option');
+    ['embedSmall', 'embedMedium', 'embedLarge'].forEach((k, i) => { opts[i].textContent = `${t(k)} (${opts[i].value}px)`; });
+    modal.querySelector('#embedClose').textContent = t('close');
+    modal.querySelector('#embedCopy').textContent = t('embedCopy');
+    document.body.appendChild(modal);
+
+    const code = modal.querySelector('#embedCode');
+    const size = modal.querySelector('#embedSize');
+    const refresh = () => { code.value = embedCode(parseInt(size.value, 10)); };
+    const close = () => { modal.classList.add('hidden'); btn.focus(); };
+    btn.addEventListener('click', () => { refresh(); modal.classList.remove('hidden'); code.focus(); code.select(); });
+    size.addEventListener('change', refresh);
+    code.addEventListener('focus', () => code.select());
+    modal.querySelector('#embedClose').addEventListener('click', close);
+    modal.querySelector('#embedCopy').addEventListener('click', async () => toast((await copyText(code.value)) ? t('embedCopied') : t('copyFailed')));
+    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) close(); });
+  }
+
   // ---------- wiring ----------
   function init() {
     if (new URLSearchParams(location.search).get('stream') === '1') document.body.classList.add('stream');
+    if (EMBED) setupEmbedMode();
+    setupEmbedButton();
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 
     titleEl.value = state.title;
