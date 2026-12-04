@@ -21,6 +21,9 @@
 - [Wheel Spinners](https://thewhirlpick.com/wheel-spinners/)
 - [Name Pickers](https://thewhirlpick.com/name-pickers/)
 
+## Guides
+- [How to Embed a Free Spin Wheel on Your Website](https://thewhirlpick.com/embed-spin-wheel/): copy-paste iframe code for WordPress, Google Sites, Wix, Notion and LMS pages.
+
 ## Blog
 - [Blog home](https://thewhirlpick.com/blog/)
 - [15 Ways Teachers Use a Spin the Wheel in the Classroom](https://thewhirlpick.com/blog/spin-the-wheel-classroom-ideas/)
