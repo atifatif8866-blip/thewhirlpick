@@ -73,7 +73,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                 step($log, 'Register slash commands (/spin /yesno /teams /number /truth-or-dare /help)',
                     discord('PUT', "/applications/$appId/commands", $token, $cmds));
 
-                $install = ['oauth2_install_params' => ['scopes' => ['applications.commands'], 'permissions' => '0']];
                 $connected = step($log, 'Connect Discord to thewhirlpick.com/discord-bot/interactions.php', discord('PATCH', '/applications/@me', $token, [
                     'interactions_endpoint_url' => SITE . '/discord-bot/interactions.php',
                 ]));
@@ -81,10 +80,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                     $debug = trim(implode('', array_slice(@file(__DIR__ . '/debug.log') ?: [], -6)));
                     $log[] = [false, 'What the bot saw', $debug !== '' ? $debug : 'no request from Discord reached interactions.php (blocked before PHP)'];
                 }
-                step($log, 'Set description, tags and install settings', discord('PATCH', '/applications/@me', $token, [
+                step($log, 'Set description and tags', discord('PATCH', '/applications/@me', $token, [
                     'description' => "Spin a wheel, pick random winners, make fair teams, answer yes or no and play truth or dare – free, no sign-up.\n\nMore wheels: https://thewhirlpick.com/",
                     'tags' => ['spin wheel', 'random picker', 'giveaway', 'teams', 'fun'],
-                    'integration_types_config' => (object)['0' => $install, '1' => $install],
                 ]));
                 $png = @file_get_contents(dirname(__DIR__) . '/icon-512.png');
                 if ($png !== false) {
@@ -124,7 +122,7 @@ li{margin:6px 0}.ok{color:#15803d}.bad{color:#b91c1c}.box{background:#f3f4f6;bor
   </ul></div>
   <?php if ($allOk): ?>
     <p><strong>All done!</strong> The bot is live. Add it to a server and type <code>/spin</code>:</p>
-    <p><a class="btn" href="https://discord.com/oauth2/authorize?client_id=<?= $h($appId) ?>">Add Whirlpick to Discord</a></p>
+    <p><a class="btn" href="https://discord.com/oauth2/authorize?client_id=<?= $h($appId) ?>&amp;scope=applications.commands">Add Whirlpick to Discord</a></p>
     <p>Public page for the bot: <a href="<?= SITE ?>/discord-bot/"><?= SITE ?>/discord-bot/</a></p>
   <?php endif; ?>
 <?php endif; ?>
