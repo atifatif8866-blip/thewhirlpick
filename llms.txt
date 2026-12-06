@@ -22,6 +22,7 @@
 - [Name Pickers](https://thewhirlpick.com/name-pickers/)
 
 ## Guides
+- [Is a Spin Wheel Really Random? We Spun One 9 Million Times](https://thewhirlpick.com/spin-wheel-fairness-study/): fairness study with open CSV data (CC BY 4.0).
 - [How to Embed a Free Spin Wheel on Your Website](https://thewhirlpick.com/embed-spin-wheel/): copy-paste iframe code for WordPress, Google Sites, Wix, Notion and LMS pages.
 
 ## Blog
