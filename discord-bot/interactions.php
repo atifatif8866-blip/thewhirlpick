@@ -50,17 +50,43 @@ respond(handle($in));
 function verify_request(string $body, string $sig, string $ts): bool
 {
     $key = WHIRLPICK_DISCORD_PUBLIC_KEY;
-    if ($key === '' || $sig === '' || $ts === '' || !function_exists('sodium_crypto_sign_verify_detached')) {
-        return false;
+    $why = 'ok';
+    if ($key === '') {
+        $why = 'no public key saved yet';
+    } elseif ($sig === '' || $ts === '') {
+        $why = 'signature headers missing';
+    } elseif (!ctype_xdigit($sig) || strlen($sig) !== 128 || !ctype_xdigit($key) || strlen($key) !== 64) {
+        $why = 'malformed signature or key';
+    } else {
+        try {
+            if (function_exists('sodium_crypto_sign_verify_detached')) {
+                $ok = sodium_crypto_sign_verify_detached(hex2bin($sig), $ts . $body, hex2bin($key));
+                $lib = 'native sodium';
+            } else {
+                // hosting without the sodium extension: pure-PHP fallback
+                require_once __DIR__ . '/vendor/sodium_compat/autoload.php';
+                ParagonIE_Sodium_Compat::$disableFallbackForUnitTests = true;   // always use the pure-PHP code here
+                $ok = ParagonIE_Sodium_Compat::crypto_sign_verify_detached(hex2bin($sig), $ts . $body, hex2bin($key));
+                $lib = 'sodium_compat';
+            }
+            $why = ($ok ? 'valid' : 'invalid') . " signature ($lib)";
+        } catch (Throwable $e) {
+            $ok = false;
+            $why = 'verify error: ' . $e->getMessage();
+        }
     }
-    if (!ctype_xdigit($sig) || strlen($sig) !== 128 || !ctype_xdigit($key) || strlen($key) !== 64) {
-        return false;
-    }
-    try {
-        return sodium_crypto_sign_verify_detached(hex2bin($sig), $ts . $body, hex2bin($key));
-    } catch (Throwable $e) {
-        return false;
-    }
+    debug_log($why, $body);
+    return $why !== 'ok' && strpos($why, 'valid signature') === 0;
+}
+
+/** keeps the last 30 requests (no message content) so the setup page can show what happened */
+function debug_log(string $why, string $body): void
+{
+    $file = __DIR__ . '/debug.log';
+    $type = json_decode($body, true)['type'] ?? '?';
+    $line = gmdate('Y-m-d H:i:s') . " type=$type $why | PHP " . PHP_VERSION . "\n";
+    $old = @file($file) ?: [];
+    @file_put_contents($file, implode('', array_slice($old, -29)) . $line);
 }
 
 function respond(array $payload): void
