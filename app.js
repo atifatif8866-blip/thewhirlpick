@@ -124,7 +124,12 @@
       s.active = 0;
       s.results = [];
     }
-    return normalize(s);
+    s = normalize(s);
+    // a saved wheel that was emptied (Clear, or every winner removed) would load blank: show the defaults instead
+    if (!shared && s.wheels.slice(0, s.count).every((w) => !w.entries.length)) {
+      s.count = 1; s.active = 0; s.wheels[0].entries = PAGE_DEFAULT.slice();
+    }
+    return s;
   }
   function saveState() {
     if (EMBED) return;   // embeds never overwrite the visitor's own saved wheel
