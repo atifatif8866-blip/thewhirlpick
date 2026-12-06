@@ -45,7 +45,13 @@ if (!is_array($in)) {
     exit;
 }
 
-respond(handle($in));
+try {
+    $out = handle($in);
+} catch (Throwable $e) {
+    debug_log('ERROR ' . get_class($e) . ': ' . $e->getMessage() . ' (line ' . $e->getLine() . ')', $body);
+    $out = ['type' => 4, 'data' => ['content' => 'Sorry, something went wrong. Please try again in a minute.', 'flags' => 64]];
+}
+respond($out);
 
 function verify_request(string $body, string $sig, string $ts): bool
 {
@@ -428,7 +434,7 @@ function entries_fields(array $entries): array
     $len = 0;
     foreach ($entries as $i => $e) {
         $line = '• ' . md($e['label']) . ($e['w'] != 1 ? ' (×' . fmt_num($e['w']) . ')' : '');
-        if ($len + mb_strlen($line) + 1 > 1024) {
+        if ($len + u_len($line) + 1 > 1024) {
             $fields[] = $lines;
             $lines = [];
             $len = 0;
@@ -438,14 +444,14 @@ function entries_fields(array $entries): array
             }
         }
         $lines[] = $line;
-        $len += mb_strlen($line) + 1;
+        $len += u_len($line) + 1;
     }
     if ($lines && count($fields) < 5) {
         $fields[] = $lines;
     }
     $out = [];
     foreach ($fields as $k => $f) {
-        $out[] = ['name' => $k === 0 ? 'Entries (' . count($entries) . ')' : "\u{200b}", 'value' => mb_substr(implode("\n", $f), 0, 1024)];
+        $out[] = ['name' => $k === 0 ? 'Entries (' . count($entries) . ')' : "\u{200b}", 'value' => u_sub(implode("\n", $f), 0, 1024)];
     }
     return $out;
 }
@@ -496,7 +502,22 @@ function user_name(array $in): string
 
 function clip(string $s, int $max): string
 {
-    return mb_strlen($s) > $max ? mb_substr($s, 0, $max - 1) . '…' : $s;
+    return u_len($s) > $max ? u_sub($s, 0, $max - 1) . '…' : $s;
+}
+
+/** UTF-8 length/substring that also work on hosting without the mbstring extension */
+function u_len(string $s): int
+{
+    return function_exists('mb_strlen') ? mb_strlen($s, 'UTF-8') : (int)preg_match_all('/./us', $s);
+}
+
+function u_sub(string $s, int $start, int $len): string
+{
+    if (function_exists('mb_substr')) {
+        return mb_substr($s, $start, $len, 'UTF-8');
+    }
+    preg_match_all('/./us', $s, $m);
+    return implode('', array_slice($m[0], $start, $len));
 }
 
 /** escape Discord markdown */

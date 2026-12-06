@@ -113,7 +113,7 @@ li{margin:6px 0}.ok{color:#15803d}.bad{color:#b91c1c}.box{background:#f3f4f6;bor
 </head>
 <body>
 <h1>Whirlpick Discord bot – setup</h1>
-<p style="color:#6b7280;font-size:13px">PHP <?= $h(PHP_VERSION) ?> · signature check: <?= $h($sodium) ?></p>
+<p style="color:#6b7280;font-size:13px">PHP <?= $h(PHP_VERSION) ?> · signature check: <?= $h($sodium) ?> · mbstring: <?= extension_loaded('mbstring') ? 'yes' : 'no' ?> · curl: <?= extension_loaded('curl') ? 'yes' : 'no' ?></p>
 <?php if ($log): ?>
   <div class="box"><ul>
   <?php foreach ($log as [$ok, $what, $msg]): ?>
@@ -132,6 +132,10 @@ li{margin:6px 0}.ok{color:#15803d}.bad{color:#b91c1c}.box{background:#f3f4f6;bor
     <input type="password" name="token" placeholder="Bot token" required>
     <button type="submit">Set up the bot</button>
   </form>
+<?php endif; ?>
+<?php $recent = array_slice(@file(__DIR__ . '/debug.log') ?: [], -10); if ($recent): ?>
+<h2 style="font-size:1rem;margin-top:32px">Last requests from Discord</h2>
+<pre style="background:#f3f4f6;padding:12px;border-radius:8px;white-space:pre-wrap;font-size:12px"><?= $h(implode('', $recent)) ?></pre>
 <?php endif; ?>
 </body>
 </html>
