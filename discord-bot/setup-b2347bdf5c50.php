@@ -74,13 +74,17 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                     discord('PUT', "/applications/$appId/commands", $token, $cmds));
 
                 $install = ['oauth2_install_params' => ['scopes' => ['applications.commands'], 'permissions' => '0']];
-                step($log, 'Connect Discord to thewhirlpick.com/discord-bot/interactions.php', discord('PATCH', '/applications/@me', $token, [
+                $connected = step($log, 'Connect Discord to thewhirlpick.com/discord-bot/interactions.php', discord('PATCH', '/applications/@me', $token, [
                     'interactions_endpoint_url' => SITE . '/discord-bot/interactions.php',
                 ]));
+                if (!$connected) {
+                    $debug = trim(implode('', array_slice(@file(__DIR__ . '/debug.log') ?: [], -6)));
+                    $log[] = [false, 'What the bot saw', $debug !== '' ? $debug : 'no request from Discord reached interactions.php (blocked before PHP)'];
+                }
                 step($log, 'Set description, tags and install settings', discord('PATCH', '/applications/@me', $token, [
                     'description' => "Spin a wheel, pick random winners, make fair teams, answer yes or no and play truth or dare – free, no sign-up.\n\nMore wheels: https://thewhirlpick.com/",
                     'tags' => ['spin wheel', 'random picker', 'giveaway', 'teams', 'fun'],
-                    'integration_types_config' => ['0' => $install, '1' => $install],
+                    'integration_types_config' => (object)['0' => $install, '1' => $install],
                 ]));
                 $png = @file_get_contents(dirname(__DIR__) . '/icon-512.png');
                 if ($png !== false) {
@@ -92,6 +96,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         }
     }
 }
+$sodium = function_exists('sodium_crypto_sign_verify_detached') ? 'native' : 'built-in fallback';
 $allOk = $log && !in_array(false, array_column($log, 0), true);
 $h = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
 ?><!doctype html>
@@ -110,10 +115,11 @@ li{margin:6px 0}.ok{color:#15803d}.bad{color:#b91c1c}.box{background:#f3f4f6;bor
 </head>
 <body>
 <h1>Whirlpick Discord bot – setup</h1>
+<p style="color:#6b7280;font-size:13px">PHP <?= $h(PHP_VERSION) ?> · signature check: <?= $h($sodium) ?></p>
 <?php if ($log): ?>
   <div class="box"><ul>
   <?php foreach ($log as [$ok, $what, $msg]): ?>
-    <li class="<?= $ok ? 'ok' : 'bad' ?>"><?= $ok ? '✔' : '✘' ?> <?= $h($what) ?>: <?= $h($msg) ?></li>
+    <li class="<?= $ok ? 'ok' : 'bad' ?>"><?= $ok ? '✔' : '✘' ?> <?= $h($what) ?>: <?= nl2br($h($msg)) ?></li>
   <?php endforeach; ?>
   </ul></div>
   <?php if ($allOk): ?>
