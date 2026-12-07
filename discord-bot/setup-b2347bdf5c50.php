@@ -53,7 +53,30 @@ $saved = @json_decode((string)@file_get_contents($settingsFile), true) ?: [];
 $log = [];
 $appId = '';
 
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+$dblLog = [];
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['dbl_token'])) {
+    // discordbotlist.com: send the slash-command list (docs.discordbotlist.com/commands-list)
+    $dbl = preg_replace('/^Bot\s+/i', '', trim((string)$_POST['dbl_token']));
+    if (empty($saved['app_id'])) {
+        $dblLog[] = [false, 'discordbotlist.com', 'set up the Discord bot first'];
+    } elseif ($dbl === '') {
+        $dblLog[] = [false, 'discordbotlist.com', 'empty – paste the token from your bot\'s Edit page'];
+    } else {
+        $ch = curl_init('https://discordbotlist.com/api/v1/bots/' . rawurlencode($saved['app_id']) . '/commands');
+        curl_setopt_array($ch, [
+            CURLOPT_POST           => true,
+            CURLOPT_POSTFIELDS     => (string)file_get_contents(__DIR__ . '/commands.json'),
+            CURLOPT_HTTPHEADER     => ['Authorization: Bot ' . $dbl, 'Content-Type: application/json'],
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT        => 30,
+        ]);
+        $raw = (string)curl_exec($ch);
+        $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        $ok = $code >= 200 && $code < 300;
+        $dblLog[] = [$ok, 'Send command list to discordbotlist.com', $ok ? 'done – reload your bot page there' : "failed (HTTP $code): " . mb_substr($raw, 0, 300)];
+    }
+} elseif (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $token = trim((string)($_POST['token'] ?? ''));
     $token = preg_replace('/^Bot\s+/i', '', $token);
     if ($token === '') {
@@ -132,6 +155,19 @@ li{margin:6px 0}.ok{color:#15803d}.bad{color:#b91c1c}.box{background:#f3f4f6;bor
     <input type="password" name="token" placeholder="Bot token" required>
     <button type="submit">Set up the bot</button>
   </form>
+<?php endif; ?>
+<?php if (!empty($saved['app_id'])): ?>
+<h2 style="font-size:1.1rem;margin-top:40px">discordbotlist.com command list</h2>
+<?php if ($dblLog): ?><div class="box"><ul>
+  <?php foreach ($dblLog as [$ok, $what, $msg]): ?>
+    <li class="<?= $ok ? 'ok' : 'bad' ?>"><?= $ok ? '✔' : '✘' ?> <?= $h($what) ?>: <?= $h($msg) ?></li>
+  <?php endforeach; ?>
+</ul></div><?php endif; ?>
+<form method="post" autocomplete="off">
+  <p>Paste the token from your bot's <strong>Edit</strong> page on discordbotlist.com, then click the button. It is only sent to discordbotlist.com and is not saved.</p>
+  <input type="password" name="dbl_token" placeholder="discordbotlist.com token" required>
+  <button type="submit">Send commands to discordbotlist.com</button>
+</form>
 <?php endif; ?>
 <?php $recent = array_slice(@file(__DIR__ . '/debug.log') ?: [], -10); if ($recent): ?>
 <h2 style="font-size:1rem;margin-top:32px">Last requests from Discord</h2>
