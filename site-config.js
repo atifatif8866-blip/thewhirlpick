@@ -3,7 +3,7 @@
 window.SITE_CONFIG = {
   ga4: "",              // Google Analytics 4 ID, e.g. "G-XXXXXXX"
   gtm: "",              // Google Tag Manager ID (optional), e.g. "GTM-XXXXXXX"
-  adsense: "",          // AdSense publisher ID, e.g. "ca-pub-XXXXXXXXXXXX"
+  adsense: "ca-pub-1254154132941998",// AdSense publisher ID, e.g. "ca-pub-XXXXXXXXXXXX"
   clarity: "",          // Microsoft Clarity ID (optional)
   contactFormKey: "",   // Web3Forms access key (free) — or set formEndpoint instead
   formEndpoint: "",     // Formspree endpoint, used instead of Web3Forms if filled
