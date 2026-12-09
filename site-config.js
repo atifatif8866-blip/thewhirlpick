@@ -7,7 +7,7 @@ window.SITE_CONFIG = {
   clarity: "",          // Microsoft Clarity ID (optional)
   contactFormKey: "",   // Web3Forms access key (free) — or set formEndpoint instead
   formEndpoint: "",     // Formspree endpoint, used instead of Web3Forms if filled
-  contactEmail: "contact@thewhirlpick.com", // shown on the Contact page and used if no form service is set
+  contactEmail: "resolver@thewhirlpick.com", // shown on the Contact page and used if no form service is set
   consentRequired: true, // show the cookie banner
   consentVersion: 1,     // raise this number to ask every visitor for consent again
   consentText: {},       // optional: override banner title, text and button labels, e.g. { title: "Cookies", accept: "OK" }
