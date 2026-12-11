@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Do Random Number Generators Work? A Plain-English Guide | Whirlpick</title>
+  <meta name="description" content="True random vs pseudo-random, what a seed is, why Math.random() is not used for draws, how crypto.getRandomValues() works, and how to check a random wheel is fair.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#6d28d9">
+  <link rel="canonical" href="https://thewhirlpick.com/blog/how-random-number-generators-work/">
+  <meta property="og:site_name" content="Whirlpick"><meta property="og:type" content="article"><meta property="og:title" content="How Do Random Number Generators Work? A Plain-English Guide | Whirlpick"><meta property="og:description" content="True random vs pseudo-random, what a seed is, why Math.random() is not used for draws, how crypto.getRandomValues() works, and how to check a random wheel is fair."><meta property="og:url" content="https://thewhirlpick.com/blog/how-random-number-generators-work/"><meta property="og:image" content="https://thewhirlpick.com/og-numbers.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How Do Random Number Generators Work? A Plain-English Guide | Whirlpick"><meta name="twitter:description" content="True random vs pseudo-random, what a seed is, why Math.random() is not used for draws, how crypto.getRandomValues() works, and how to check a random wheel is fair."><meta name="twitter:image" content="https://thewhirlpick.com/og-numbers.jpg">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Whirlpick Blog" href="https://thewhirlpick.com/blog/feed.xml">
+  <link rel="stylesheet" href="../../style.css?v=5">
+  <script src="../../site-config.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://thewhirlpick.com/blog/how-random-number-generators-work/#article", "mainEntityOfPage": "https://thewhirlpick.com/blog/how-random-number-generators-work/", "headline": "How Do Random Number Generators Work? A Plain-English Guide", "description": "True random vs pseudo-random, what a seed is, why Math.random() is not used for draws, how crypto.getRandomValues() works, and how to check a random wheel is fair.", "image": "https://thewhirlpick.com/img/shot-numbers.webp", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "inLanguage": "en", "author": {"@type": "Organization", "name": "Whirlpick Editorial Team", "url": "https://thewhirlpick.com/about/"}, "publisher": {"@id": "https://thewhirlpick.com/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thewhirlpick.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://thewhirlpick.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "How Do Random Number Generators Work? A Plain-English Guide", "item": "https://thewhirlpick.com/blog/how-random-number-generators-work/"}]}, {"@type": "Organization", "@id": "https://thewhirlpick.com/#organization", "name": "Whirlpick", "url": "https://thewhirlpick.com/", "logo": "https://thewhirlpick.com/icon-512.png"}]}</script>
+<meta name="google-adsense-account" content="ca-pub-1254154132941998"></head>
+<body class="info">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar"><a class="brand" href="../../"><img src="../../favicon.svg" alt="" width="28" height="28"> Whirlpick</a><a class="back" href="../../">← Back to the wheel</a></header>
+  <main class="page" id="main">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../blog/">Blog</a></li><li aria-current="page">How Do Random Number Generators Work? A Plain-English Guide</li></ol></nav>
+    <article>
+    <h1>How Do Random Number Generators Work? A Plain-English Guide</h1>
+    <p class="small">By <a href="../../about/#author">Whirlpick Editorial Team</a> · <time datetime="2026-12-11">December 11, 2026</time> · 5 min read</p>
+    <p class="lead">Every time you spin an online wheel, shuffle a playlist or roll dice in a game, a random number generator decides the result. But computers are machines that follow exact instructions, so how can they produce anything random at all? This guide explains how random number generators work, in plain English, and what to look for when you need a draw that is genuinely fair.</p>
+<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#what-is-random">What does random mean?</a></li><li><a href="#true-vs-pseudo">True random vs pseudo-random</a></li><li><a href="#in-your-browser">Random numbers in your browser</a></li><li><a href="#wheel">How a wheel turns a number into a winner</a></li><li><a href="#check-fairness">How to check a generator is fair</a></li><li><a href="#myths">Common myths</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+<h2 id="what-is-random">What does random mean?</h2>
+<p>For a draw or a game, a random result needs two properties:</p>
+<ul>
+<li><strong>Fair:</strong> every allowed outcome has the chance it is supposed to have. On a 10-slice wheel with equal slices, each slice wins 1 time in 10 over the long run.</li>
+<li><strong>Unpredictable:</strong> knowing all the previous results does not help you guess the next one.</li>
+</ul>
+<p>A generator can be fair without being unpredictable. A machine that outputs 1, 2, 3, ... 10 and then starts again gives each number exactly 10% of the time, but nobody would call it random.</p>
+<h2 id="true-vs-pseudo">True random vs pseudo-random</h2>
+<h3>True random number generators</h3>
+<p>A true random number generator (TRNG) measures something physical that cannot be predicted: tiny electrical noise in a circuit, timing jitter, or radioactive decay. Dice, coins and lottery balls are mechanical versions of the same idea. Modern computer processors include hardware noise sources, but they produce random bits relatively slowly.</p>
+<h3>Pseudo-random number generators</h3>
+<p>A pseudo-random number generator (PRNG) is a formula. It starts from a number called the <strong>seed</strong> and repeatedly scrambles it to produce a long sequence that looks random. The same seed always gives the same sequence, which is useful for games and simulations that need to be repeatable. PRNGs are extremely fast, but if someone learns the seed or enough outputs, they may be able to predict what comes next.</p>
+<h3>Cryptographically secure generators</h3>
+<p>A cryptographically secure PRNG (CSPRNG) combines both ideas. Your operating system collects unpredictable physical noise and uses it to seed a generator designed so that, even after seeing many outputs, nobody can work out the next one in any practical amount of time. This is the kind of randomness used to create passwords and encryption keys.</p>
+<h2 id="in-your-browser">Random numbers in your browser</h2>
+<p>Web pages have two main ways to get random numbers:</p>
+<ul>
+<li><strong><code>Math.random()</code></strong> is a fast general-purpose PRNG. It is fine for visual effects, but the JavaScript standard does not require it to be unpredictable, and its internal state can in principle be reconstructed from its outputs.</li>
+<li><strong><code>crypto.getRandomValues()</code></strong> is part of the W3C Web Cryptography API. It asks the operating system's secure generator for random bytes, which makes it suitable for security and for draws where people care about fairness.</li>
+</ul>
+<p>Whirlpick uses <code>crypto.getRandomValues()</code> for every spin, shuffle and draw. The result is chosen before the wheel starts moving; the spinning animation simply travels to the slice that was already picked.</p>
+<h2 id="wheel">How a wheel turns a number into a winner</h2>
+<p>Imagine a wheel with three entries and weights: <code>Pizza *2</code>, <code>Sushi</code>, <code>Tacos</code>. The total weight is 4, so Pizza should win 2 times in 4 (50%) and the others 25% each.</p>
+<ol>
+<li>The generator produces a random number between 0 and 4.</li>
+<li>Numbers from 0 up to 2 land on Pizza, from 2 up to 3 on Sushi, and from 3 up to 4 on Tacos.</li>
+<li>The wheel then animates to a point inside the winning slice.</li>
+</ol>
+<p>Doing step 1 carefully matters. A common mistake is "modulo bias": if you take a random number from 0 to 255 and use the remainder after dividing by 10, the numbers 0 to 5 come up slightly more often than 6 to 9, because 256 does not divide evenly by 10. Good code avoids this, for example by throwing away values in the uneven top range and drawing again.</p>
+<figure><img src="../../img/shot-numbers.webp" width="1180" height="836" loading="lazy" decoding="async" alt="Screenshot of the Whirlpick random number wheel filled with the numbers 1 to 10"></figure>
+<h2 id="check-fairness">How to check a generator is fair</h2>
+<p>You cannot prove fairness from a handful of spins. Ten spins of a coin can easily give seven heads. What you can do is look at many results:</p>
+<ul>
+<li><strong>Compare expected and actual counts.</strong> Over 10,000 spins of a 10-slice wheel, each slice should win close to 1,000 times. Differences of a few percent are normal; a slice that wins twice as often as it should is not.</li>
+<li><strong>Use a statistical test.</strong> The chi-squared test measures whether the gaps between expected and actual counts are bigger than chance would explain.</li>
+<li><strong>Try it yourself.</strong> On any Whirlpick wheel, open the Results tab and run the <strong>fairness test</strong>. It replays 10,000 spins of your exact wheel and shows the expected and actual share of every entry.</li>
+</ul>
+<p>For a deeper look, our <a href="../../spin-wheel-fairness-study/">spin wheel fairness study</a> ran the wheel's selection code over 9 million spins and publishes the raw data.</p>
+<h2 id="myths">Common myths</h2>
+<h3>"It hasn't picked me for ages, so I'm due."</h3>
+<p>This is the gambler's fallacy. A fair generator has no memory. If you have a 1 in 20 chance, it is 1 in 20 on every spin, however long you have waited.</p>
+<h3>"The same name came up twice in a row, so it must be broken."</h3>
+<p>Repeats are a normal part of randomness. On a wheel with 10 names, the same name winning twice in a row happens about once every 10 pairs of spins. If you do not want repeats, turn on <strong>Remove winner automatically</strong>.</p>
+<h3>"Spinning harder or longer changes the result."</h3>
+<p>Not on Whirlpick. The winner is chosen before the animation starts, and the spin time setting only changes how long you wait.</p>
+<h2 id="faq">FAQ</h2>
+<h3>Can a computer be truly random?</h3>
+<p>Computers can measure physical noise, which is truly unpredictable, and use it to seed secure generators. For everyday draws, a secure generator is unpredictable for all practical purposes.</p>
+<h3>Where can I generate a random number quickly?</h3>
+<p>Use the <a href="../../random-number-wheel/">random number wheel</a>. Set From, To and Step, press <strong>Fill wheel</strong> and spin.</p>
+<h3>Is an online wheel fair enough for a prize draw?</h3>
+<p>A wheel that uses a secure generator is as fair as drawing names from a hat, and easier to show on screen. For prize draws, also follow the rules where you live; see our guide on <a href="../how-to-run-a-fair-raffle/">running a fair raffle</a>.</p>
+
+    <p class="blog-cta"><a class="btn-link" href="../../">Try the free spin the wheel →</a></p>
+    <div class="author"><div class="av" aria-hidden="true">W</div><div><strong>Whirlpick Editorial Team</strong><br>We build, test and document every tool on this site. <a href="../../about/">About us and how we test</a>.</div></div>
+    <h2>More from the blog</h2>
+    <ul><li><a href="../how-to-run-a-fair-raffle/">How to Run a Fair Raffle: Tickets, Prizes and a Transparent Draw</a></li><li><a href="../fair-giveaway-winner-instagram-tiktok/">How to Pick a Fair Giveaway Winner on Instagram and TikTok</a></li><li><a href="../decision-fatigue-let-a-wheel-decide/">Decision Fatigue: Why Letting a Wheel Decide Small Things Helps</a></li></ul>
+    <p class="small">Last updated: <time datetime="2026-12-11">December 11, 2026</time> · <a href="../">All blog posts</a></p>
+    </article>
+  </main>
+  <footer class="footer"><span>© 2026 Whirlpick</span><a href="../../">Spin the Wheel</a><a href="../../name-wheel/">Name Wheel</a><a href="../../random-name-picker/">Random Name Picker</a><a href="../../lucky-wheel/">Lucky Wheel</a><a href="../../random-number-wheel/">Random Number Wheel</a><a href="../../color-wheel/">Color Wheel</a><a href="../../decision-wheel/">Decision Wheel</a><a href="../../raffle-wheel/">Raffle Wheel</a><a href="../../mystery-wheel/">Mystery Wheel</a><a href="../../yes-or-no-wheel/">Yes or No Wheel</a><a href="../../team-picker/">Team Picker</a><a href="../../letter-wheel/">Letter Wheel</a><a href="../../truth-or-dare-wheel/">Truth or Dare Wheel</a><a href="../../wheel-spinners/">Wheel Spinners</a><a href="../../name-pickers/">Name Pickers</a><a href="../../blog/">Blog</a><a href="../../embed-spin-wheel/">Embed a Wheel</a><a href="../../spin-wheel-fairness-study/">Fairness Study</a><a href="../../discord-bot/">Discord Bot</a><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy-policy/">Privacy</a><a href="../../cookie-policy/">Cookie Policy</a><a href="../../terms/">Terms</a><a href="../../sitemap/">Sitemap</a><a href="../../cookie-policy/" data-cookie-settings>Cookie settings</a><a href="../../cookie-policy/" data-do-not-sell class="dns-link" hidden>Do Not Sell or Share My Personal Information</a></footer>
+  <script src="../../site.js?v=5" defer></script>
+</body>
+</html>
