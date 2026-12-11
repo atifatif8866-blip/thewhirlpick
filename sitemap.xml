@@ -2016,7 +2016,7 @@
   <url><loc>https://thewhirlpick.com/sitemap/</loc><lastmod>2026-11-17</lastmod><priority>0.3</priority></url>
   <url>
     <loc>https://thewhirlpick.com/blog/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -2047,6 +2047,31 @@
   <url>
     <loc>https://thewhirlpick.com/blog/decision-fatigue-let-a-wheel-decide/</loc>
     <lastmod>2026-12-03</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://thewhirlpick.com/blog/how-to-run-a-fair-raffle/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://thewhirlpick.com/blog/truth-or-dare-questions/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://thewhirlpick.com/blog/how-to-make-random-teams/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://thewhirlpick.com/blog/how-random-number-generators-work/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://thewhirlpick.com/blog/what-should-i-eat-food-wheel/</loc>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.6</priority>
   </url>
 </urlset>
