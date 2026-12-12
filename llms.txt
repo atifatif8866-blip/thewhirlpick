@@ -40,16 +40,3 @@
 - [About and testing method](https://thewhirlpick.com/about/)
 - [Contact](https://thewhirlpick.com/contact/)
 
-## Languages
-- [العربية](https://thewhirlpick.com/ar/)
-- [اردو](https://thewhirlpick.com/ur/)
-- [हिन्दी](https://thewhirlpick.com/hi/)
-- [Español](https://thewhirlpick.com/es/)
-- [Français](https://thewhirlpick.com/fr/)
-- [Deutsch](https://thewhirlpick.com/de/)
-- [Português](https://thewhirlpick.com/pt/)
-- [Bahasa Indonesia](https://thewhirlpick.com/id/)
-- [Türkçe](https://thewhirlpick.com/tr/)
-- [Русский](https://thewhirlpick.com/ru/)
-- [Tiếng Việt](https://thewhirlpick.com/vi/)
-- [Nederlands](https://thewhirlpick.com/nl/)
