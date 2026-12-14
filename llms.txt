@@ -35,6 +35,8 @@
 - [How to Make Fair Random Teams for Sports, Class and Work](https://thewhirlpick.com/blog/how-to-make-random-teams/)
 - [How Do Random Number Generators Work? A Plain-English Guide](https://thewhirlpick.com/blog/how-random-number-generators-work/)
 - [What Should I Eat? Use a Food Wheel (With 80 Meal Ideas)](https://thewhirlpick.com/blog/what-should-i-eat-food-wheel/)
+- [How to Do a Secret Santa Draw Online (Free, Fair and Nobody Gets Themselves)](https://thewhirlpick.com/blog/secret-santa-draw-online/)
+- [12 Fun Letter Games for Kids, Classrooms and Parties (With a Random Letter Wheel)](https://thewhirlpick.com/blog/letter-games-random-letter/)
 
 ## About
 - [About and testing method](https://thewhirlpick.com/about/)

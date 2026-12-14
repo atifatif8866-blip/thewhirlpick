@@ -80,7 +80,7 @@
   <url><loc>https://thewhirlpick.com/sitemap/</loc><lastmod>2026-11-17</lastmod><priority>0.3</priority></url>
   <url>
     <loc>https://thewhirlpick.com/blog/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -136,6 +136,16 @@
   <url>
     <loc>https://thewhirlpick.com/blog/what-should-i-eat-food-wheel/</loc>
     <lastmod>2026-12-11</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://thewhirlpick.com/blog/secret-santa-draw-online/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://thewhirlpick.com/blog/letter-games-random-letter/</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.6</priority>
   </url>
 </urlset>
