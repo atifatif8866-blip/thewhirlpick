@@ -22,6 +22,7 @@
 - [Name Pickers](https://thewhirlpick.com/name-pickers/)
 
 ## Guides
+- [40 Free Classroom Spin Wheels](https://thewhirlpick.com/classroom-wheels/): ready-made wheels for teachers (calling on students, jobs, brain breaks, rewards, literacy, maths, languages), each with a share link and embed code.
 - [Is a Spin Wheel Really Random? We Spun One 9 Million Times](https://thewhirlpick.com/spin-wheel-fairness-study/): fairness study with open CSV data (CC BY 4.0).
 - [How to Embed a Free Spin Wheel on Your Website](https://thewhirlpick.com/embed-spin-wheel/): copy-paste iframe code for WordPress, Google Sites, Wix, Notion and LMS pages.
 
