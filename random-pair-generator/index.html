@@ -8,8 +8,8 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#6d28d9">
   <link rel="canonical" href="https://thewhirlpick.com/random-pair-generator/">
-  <meta property="og:site_name" content="Whirlpick"><meta property="og:type" content="website"><meta property="og:title" content="Random Partner Generator With No Repeats"><meta property="og:description" content="Paste a class list and get several rounds of random partners or groups where nobody works with the same person twice. Free, no sign-up."><meta property="og:url" content="https://thewhirlpick.com/random-pair-generator/"><meta property="og:image" content="https://thewhirlpick.com/og-teams.jpg">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Random Partner Generator With No Repeats"><meta name="twitter:description" content="Paste a class list and get several rounds of random partners or groups where nobody works with the same person twice. Free, no sign-up."><meta name="twitter:image" content="https://thewhirlpick.com/og-teams.jpg">
+  <meta property="og:site_name" content="Whirlpick"><meta property="og:type" content="website"><meta property="og:title" content="Random Partner Generator With No Repeats"><meta property="og:description" content="Paste a class list and get several rounds of random partners or groups where nobody works with the same person twice. Free, no sign-up."><meta property="og:url" content="https://thewhirlpick.com/random-pair-generator/"><meta property="og:image" content="https://thewhirlpick.com/og-partner-generator.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Random Partner Generator With No Repeats"><meta name="twitter:description" content="Paste a class list and get several rounds of random partners or groups where nobody works with the same person twice. Free, no sign-up."><meta name="twitter:image" content="https://thewhirlpick.com/og-partner-generator.jpg">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="stylesheet" href="../style.css?v=5">
   <script src="../site-config.js"></script>
@@ -66,13 +66,15 @@
     </section>
 
     <h2 id="how-it-works">How the no-repeat partners work</h2>
-    <p>Most random pair tools shuffle the list again for every round. That is fair for one round, but over several rounds the same two people keep landing together. With 20 students and 5 rounds of shuffled pairs, the chance that at least one pair repeats is far higher than most teachers expect, because there are many pairs that could repeat.</p>
+    <p>Most random pair tools shuffle the list again for every round. That is fair for one round, but over several rounds the same two people keep landing together. We simulated it: in a class of 20 with new random pairs every round, there is a <strong>40.5% chance</strong> that some pair repeats by round 2, <strong>79.5%</strong> by round 3 and <strong>99.6%</strong> by round 5.</p>
+    <figure><img src="../img/partner-repeat-chance.svg" alt="Bar chart: chance of a repeated pair in a class of 20 when pairs are reshuffled each round, from 40.5% after 2 rounds to over 99.9% after 6 rounds" width="880" height="460" loading="lazy" decoding="async"><figcaption>Reshuffling every round: chance that at least one pair repeats (class of 20, 20,000 simulated classes per bar).</figcaption></figure>
     <p>This generator plans all the rounds together instead:</p>
     <ul>
       <li><strong>Pairs:</strong> it shuffles your list with your browser's secure random generator, then uses a <em>round-robin</em> schedule, the method sports leagues use so every team plays every other team once. Each round, everyone gets a partner they have not had yet. With an even number of people you get one fewer round than people before anything repeats: 23 rounds for a class of 24.</li>
       <li><strong>Groups of 3 or 4:</strong> a perfect no-repeat schedule does not exist for most class sizes, so for each round the tool tries thousands of random arrangements and keeps the one with the fewest people who have already worked together. If a repeat cannot be avoided, it tells you how many.</li>
       <li><strong>Odd numbers:</strong> choose whether the extra person joins a group, or sits out. Sitting out rotates, so nobody sits out twice before everyone has had a turn.</li>
     </ul>
+    <figure><img src="../img/partner-rounds.svg" alt="Round-robin plan for six students over five rounds: Aisha, Ben, Carlos, Dana, Elif and Farid each meet every classmate exactly once" width="880" height="470" loading="lazy" decoding="async"><figcaption>A round-robin plan for 6 students: 5 rounds, and every pair happens exactly once.</figcaption></figure>
 
     <h2 id="ideas">Ways to use rotating partners</h2>
     <ul>
