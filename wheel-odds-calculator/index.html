@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spin Wheel Odds Calculator: Chances &amp; Spins | Whirlpick</title>
+  <meta name="description" content="Free spin wheel odds calculator: chance of each entry, chance it wins in a number of spins, and spins until every name is picked. Works with weights.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#6d28d9">
+  <link rel="canonical" href="https://thewhirlpick.com/wheel-odds-calculator/">
+  <meta property="og:site_name" content="Whirlpick"><meta property="og:type" content="website"><meta property="og:title" content="Spin Wheel Odds Calculator"><meta property="og:description" content="The chance of each entry, the chance it comes up in a number of spins, and how many spins until every name is picked. Works with weights."><meta property="og:url" content="https://thewhirlpick.com/wheel-odds-calculator/"><meta property="og:image" content="https://thewhirlpick.com/og-lucky-wheel.jpg">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Spin Wheel Odds Calculator"><meta name="twitter:description" content="The chance of each entry, the chance it comes up in a number of spins, and how many spins until every name is picked. Works with weights."><meta name="twitter:image" content="https://thewhirlpick.com/og-lucky-wheel.jpg">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css?v=5">
+  <script src="../site-config.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://thewhirlpick.com/wheel-odds-calculator/#app", "name": "Spin Wheel Odds Calculator", "url": "https://thewhirlpick.com/wheel-odds-calculator/", "description": "Calculates the chance of each entry on a spin wheel, the chance it is picked at least once in a number of spins, and how many spins it takes until every entry has been picked, with or without weights.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "isPartOf": {"@type": "WebSite", "name": "Whirlpick", "url": "https://thewhirlpick.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thewhirlpick.com/"}, {"@type": "ListItem", "position": 2, "name": "Spin Wheel Odds Calculator", "item": "https://thewhirlpick.com/wheel-odds-calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the odds of landing on one entry of a spin wheel?", "acceptedAnswer": {"@type": "Answer", "text": "On a fair wheel with equal entries, the chance is 1 divided by the number of entries: 1 in 10 is 10%. With weights, divide the entry's weight by the total of all weights. An entry with weight 3 on a wheel whose weights add up to 12 has a 3 in 12, or 25%, chance on every spin."}}, {"@type": "Question", "name": "How many spins does it take until every name has been picked?", "acceptedAnswer": {"@type": "Answer", "text": "Without removing winners, far more spins than names. For equal entries the average is the number of entries times the harmonic number of that count, which is about 120 spins for 30 names. In our own test of 9 million spins, a class of 30 needed a median of 112 spins. With Remove winner turned on, it takes exactly one spin per name."}}, {"@type": "Question", "name": "Does a spin wheel remember what it picked before?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every spin of a fair wheel is independent, so an entry that just won has the same chance on the next spin. That is why the same name can come up twice in a row, and why some names can wait a long time unless you remove each winner."}}]}]}</script>
+  <style>
+  .oc-tool { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin: 16px 0 24px; }
+  .oc-tool label { font-weight: 700; display: block; margin: 0 0 6px; }
+  .oc-tool textarea { width: 100%; min-height: 160px; font: inherit; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg, #fff); color: inherit; box-sizing: border-box; }
+  .oc-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 12px 0; align-items: flex-end; }
+  .oc-row > div { display: flex; flex-direction: column; }
+  .oc-row input { font: inherit; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: inherit; width: 7em; }
+  .oc-tool button { border-radius: 999px; padding: 9px 16px; font-weight: 700; }
+  .oc-note { color: var(--muted); font-size: .9rem; margin: 8px 0 0; }
+  .oc-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 16px 0; }
+  .oc-stat { background: var(--surface-2); border-radius: 12px; padding: 10px 14px; }
+  .oc-stat b { display: block; font-size: 1.5rem; line-height: 1.2; }
+  .oc-stat span { font-size: .88rem; }
+  .oc-table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+  .oc-table th, .oc-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  .oc-table td.n, .oc-table th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .oc-scroll { overflow-x: auto; max-height: 420px; overflow-y: auto; }
+  </style>
+<meta name="google-adsense-account" content="ca-pub-1254154132941998"></head>
+<body class="info">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar"><a class="brand" href="../"><img src="../favicon.svg" alt="" width="28" height="28"> Whirlpick</a><a class="back" href="../">← Back to the wheel</a></header>
+  <main class="page" id="main">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Wheel odds calculator</li></ol></nav>
+    <article>
+    <h1>Spin Wheel Odds Calculator</h1>
+    <p class="lead">Type the entries on your wheel, add weights if you use them, and choose how many times you will spin. The calculator shows <strong>the chance of each entry</strong>, the chance it comes up <strong>at least once</strong>, and <strong>how many spins it takes until every entry has been picked</strong>. Useful for raffles, prize wheels, classroom name pickers and giveaways.</p>
+
+    <section class="oc-tool" aria-label="Odds calculator">
+      <label for="oc-entries">Entries (one per line, add <code>*3</code> for a weight of 3)</label>
+      <textarea id="oc-entries" spellcheck="false">Grand prize *1
+Free coffee *3
+Sticker *6
+Try again *10</textarea>
+      <div class="oc-row">
+        <div><label for="oc-spins">Number of spins</label><input id="oc-spins" type="number" min="1" max="100000" value="10" inputmode="numeric"></div>
+        <div><label for="oc-n">…or just a number of equal entries</label><input id="oc-n" type="number" min="2" max="1000" placeholder="e.g. 30" inputmode="numeric"></div>
+        <div><button type="button" class="primary" id="oc-go">Calculate</button></div>
+      </div>
+      <p class="oc-note">Weights use the same format as the Whirlpick wheel: <code>Sticker *6</code> is six times as likely as an entry with no weight. Everything is calculated in your browser.</p>
+      <div id="oc-result" aria-live="polite"></div>
+    </section>
+
+    <h2 id="formulas">How the odds are worked out</h2>
+    <ul>
+      <li><strong>Chance per spin:</strong> the entry's weight divided by the total weight. Equal entries all have a weight of 1, so each has a chance of 1 in the number of entries.</li>
+      <li><strong>Chance of coming up at least once in <em>k</em> spins:</strong> 1 − (1 − p)<sup>k</sup>, where <em>p</em> is the chance per spin. Each spin is independent, so the wheel does not "owe" anyone a turn.</li>
+      <li><strong>Spins until every entry has come up:</strong> for equal entries the average is <em>n</em> × (1 + 1/2 + 1/3 + … + 1/<em>n</em>), the classic coupon collector result. For weighted wheels, and for the median and the unlucky 1-in-20 case, the calculator simulates thousands of rounds of spinning.</li>
+      <li><strong>Chance that some entry never comes up:</strong> also simulated, using the number of spins you entered.</li>
+    </ul>
+
+    <h2 id="real-test">Checked against 9 million real spins</h2>
+    <p>The maths matches what we measured. In our <a href="../spin-wheel-fairness-study/">spin wheel fairness study</a> we spun the Whirlpick wheel 9,190,660 times. Picking every student in a class of 30 took a median of <strong>112 spins</strong>, and the formula above gives an average of about 120 for 30 equal entries (the average is higher than the median because a few classes take a very long time). Enter 30 in the box above to see the same numbers.</p>
+    <p>The lesson for teachers and hosts: a fair wheel is fair on every spin, but it does not give everyone a turn quickly. If everyone should be picked once, turn on <strong>Remove winner</strong> in the wheel's settings, or use the <a href="../random-name-picker/">random name picker</a>, which never repeats a name.</p>
+
+    <h2 id="examples">Quick answers</h2>
+    <ul>
+      <li><strong>10 equal entries, 1 spin:</strong> each has a 10% chance.</li>
+      <li><strong>10 equal entries, 10 spins:</strong> each entry has about a 65% chance of coming up at least once, so about 1 in 3 entries will usually be missed.</li>
+      <li><strong>30 names, everyone picked:</strong> about 120 spins on average without removing winners, exactly 30 with Remove winner on.</li>
+      <li><strong>A prize with weight 1 on a wheel whose weights add up to 20:</strong> a 5% chance per spin, and about a 64% chance it is won at least once in 20 spins.</li>
+    </ul>
+    <p>Ready to spin? Build a <a href="../lucky-wheel/">lucky prize wheel with odds</a>, a <a href="../raffle-wheel/">raffle wheel</a>, or plan rotating partners with the <a href="../random-pair-generator/">no-repeat partner generator</a>.</p>
+
+    <h2 id="faq">FAQ</h2>
+    <h3>What are the odds of landing on one entry of a spin wheel?</h3>
+    <p>On a fair wheel with equal entries, the chance is 1 divided by the number of entries: 1 in 10 is 10%. With weights, divide the entry's weight by the total of all weights. An entry with weight 3 on a wheel whose weights add up to 12 has a 25% chance on every spin.</p>
+    <h3>How many spins does it take until every name has been picked?</h3>
+    <p>Without removing winners, far more spins than names: about 120 for 30 names on average. With Remove winner turned on, it takes exactly one spin per name.</p>
+    <h3>Does a spin wheel remember what it picked before?</h3>
+    <p>No. Every spin of a fair wheel is independent, so an entry that just won has the same chance on the next spin. That is why the same name can come up twice in a row.</p>
+    <h3>Is the simulation exact?</h3>
+    <p>The chance per spin, the chance of coming up at least once, and the average for equal entries are exact formulas. The median, the 1-in-20 case, weighted averages and the chance of someone being missed are estimates from simulation, usually within about 1 to 2%.</p>
+
+    <p class="blog-cta"><a class="btn-link" href="../">Make a wheel and spin it →</a></p>
+    <div class="author"><div class="av" aria-hidden="true">W</div><div><strong>Whirlpick Editorial Team</strong><br>We build, test and document every tool on this site. <a href="../about/">About us and how we test</a>.</div></div>
+    <h2>You might also like</h2>
+    <ul><li><a href="../spin-wheel-fairness-study/">Is a Spin Wheel Really Random? We Spun One 9 Million Times</a></li><li><a href="../blog/how-random-number-generators-work/">How Random Number Generators Work</a></li><li><a href="../blog/how-to-run-a-fair-raffle/">How to Run a Fair Raffle</a></li></ul>
+    <p class="small">Published: <time datetime="2026-12-22">December 22, 2026</time></p>
+    </article>
+  </main>
+  <footer class="footer"><span>© 2026 Whirlpick</span><a href="../">Spin the Wheel</a><a href="../name-wheel/">Name Wheel</a><a href="../random-name-picker/">Random Name Picker</a><a href="../lucky-wheel/">Lucky Wheel</a><a href="../random-number-wheel/">Random Number Wheel</a><a href="../color-wheel/">Color Wheel</a><a href="../decision-wheel/">Decision Wheel</a><a href="../raffle-wheel/">Raffle Wheel</a><a href="../mystery-wheel/">Mystery Wheel</a><a href="../yes-or-no-wheel/">Yes or No Wheel</a><a href="../team-picker/">Team Picker</a><a href="../letter-wheel/">Letter Wheel</a><a href="../truth-or-dare-wheel/">Truth or Dare Wheel</a><a href="../wheel-spinners/">Wheel Spinners</a><a href="../name-pickers/">Name Pickers</a><a href="../blog/">Blog</a><a href="../embed-spin-wheel/">Embed a Wheel</a><a href="../classroom-wheels/">Classroom Wheels</a><a href="../spin-wheel-fairness-study/">Fairness Study</a><a href="../random-pair-generator/">Partner Generator</a><a href="../wheel-odds-calculator/">Odds Calculator</a><a href="../discord-bot/">Discord Bot</a><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy-policy/">Privacy</a><a href="../cookie-policy/">Cookie Policy</a><a href="../terms/">Terms</a><a href="../sitemap/">Sitemap</a><a href="../cookie-policy/" data-cookie-settings>Cookie settings</a><a href="../cookie-policy/" data-do-not-sell class="dns-link" hidden>Do Not Sell or Share My Personal Information</a></footer>
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var entriesEl = $('oc-entries'), spinsEl = $('oc-spins'), nEl = $('oc-n'), out = $('oc-result');
+
+    function parse() {
+      var n = parseInt(nEl.value, 10);
+      if (n >= 2) { n = Math.min(n, 1000); var a = []; for (var i = 1; i <= n; i++) a.push({ name: 'Entry ' + i, w: 1 }); return a; }
+      var list = [];
+      entriesEl.value.split(/\r?\n/).forEach(function (line) {
+        line = line.trim(); if (!line) return;
+        var m = line.match(/^(.*?)\s*\*\s*(\d+(?:\.\d+)?)\s*$/), w = 1, name = line;
+        if (m && m[1]) { name = m[1]; w = parseFloat(m[2]); }
+        if (w > 0) list.push({ name: name, w: w });
+      });
+      return list.slice(0, 1000);
+    }
+    function pct(x) {
+      if (x >= 0.9995 && x < 1) return '>99.9%';
+      if (x > 0 && x < 0.001) return '<0.1%';
+      return (x * 100).toFixed(x < 0.1 ? 2 : 1).replace(/\.0+$/, '') + '%';
+    }
+    function fmt(x) { return x >= 100 ? Math.round(x).toLocaleString('en') : (Math.round(x * 10) / 10).toLocaleString('en'); }
+    function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+    function simulate(list, K) {
+      var n = list.length, cum = new Float64Array(n), tot = 0;
+      for (var i = 0; i < n; i++) { tot += list[i].w; cum[i] = tot; }
+      var work = n * (Math.log(n) + 1) * (tot / (n * Math.min.apply(null, list.map(function (e) { return e.w; }))));
+      var runs = Math.max(300, Math.min(4000, Math.floor(4e6 / Math.max(work, 1))));
+      var seen = new Uint32Array(n), stamp = 0, cover = [], missed = 0, cap = 2e6;
+      for (var r = 0; r < runs; r++) {
+        stamp++; var got = 0, s = 0, atK = -1;
+        while (got < n && s < cap) {
+          var x = Math.random() * tot, lo = 0, hi = n - 1;
+          while (lo < hi) { var mid = (lo + hi) >> 1; if (cum[mid] > x) hi = mid; else lo = mid + 1; }
+          s++;
+          if (seen[lo] !== stamp) { seen[lo] = stamp; got++; }
+          if (s === K) atK = got;
+        }
+        if (s < K) atK = n;
+        if (atK < n) missed++;
+        cover.push(s);
+      }
+      cover.sort(function (a, b) { return a - b; });
+      var mean = cover.reduce(function (a, b) { return a + b; }, 0) / runs;
+      return { runs: runs, mean: mean, median: cover[Math.floor(runs / 2)], p95: cover[Math.floor(runs * 0.95)], missed: missed / runs };
+    }
+
+    function run() {
+      var list = parse(), K = Math.max(1, Math.min(100000, parseInt(spinsEl.value, 10) || 1));
+      spinsEl.value = K;
+      if (list.length < 2) { out.innerHTML = '<p class="oc-note">Add at least 2 entries.</p>'; return; }
+      var n = list.length, tot = list.reduce(function (a, e) { return a + e.w; }, 0);
+      var equal = list.every(function (e) { return e.w === list[0].w; });
+      var sim = simulate(list, K);
+      var mean = sim.mean;
+      if (equal) { mean = 0; for (var i = 1; i <= n; i++) mean += n / i; }
+      var html = '<div class="oc-stats">';
+      html += '<div class="oc-stat"><b>' + fmt(mean) + '</b><span>spins on average until every entry has come up' + (equal ? ' (exact)' : '') + '</span></div>';
+      html += '<div class="oc-stat"><b>' + fmt(sim.median) + '</b><span>spins in a typical (median) case</span></div>';
+      html += '<div class="oc-stat"><b>' + fmt(sim.p95) + '</b><span>spins in an unlucky 1-in-20 case</span></div>';
+      var missed = sim.missed;
+      var missedTxt = K < n ? '100%' : (missed >= 1 ? '>99.9%' : (missed <= 0 ? '<0.1%' : pct(missed)));
+      html += '<div class="oc-stat"><b>' + missedTxt + '</b><span>chance at least one entry never comes up in ' + K.toLocaleString('en') + ' spin' + (K === 1 ? '' : 's') + '</span></div>';
+      html += '<div class="oc-stat"><b>' + n.toLocaleString('en') + '</b><span>spins needed with Remove winner on</span></div>';
+      html += '</div>';
+      var rows = list.map(function (e) { var p = e.w / tot; return { name: e.name, w: e.w, p: p, k: 1 - Math.pow(1 - p, K), exp: p * K }; });
+      if (!parseInt(nEl.value, 10)) rows.sort(function (a, b) { return b.p - a.p; });
+      var shown = rows.slice(0, 200);
+      html += '<div class="oc-scroll"><table class="oc-table"><thead><tr><th>Entry</th><th class="n">Weight</th><th class="n">Chance per spin</th><th class="n">At least once in ' + K.toLocaleString('en') + '</th><th class="n">Expected wins</th></tr></thead><tbody>';
+      shown.forEach(function (r) { html += '<tr><td>' + esc(r.name) + '</td><td class="n">' + r.w + '</td><td class="n">' + pct(r.p) + '</td><td class="n">' + pct(r.k) + '</td><td class="n">' + fmt(r.exp) + '</td></tr>'; });
+      html += '</tbody></table></div>';
+      if (rows.length > shown.length) html += '<p class="oc-note">Showing the first 200 of ' + rows.length + ' entries.</p>';
+      html += '<p class="oc-note">Median, 1-in-20 case and "never comes up" are estimated from ' + sim.runs.toLocaleString('en') + ' simulated rounds' + (equal ? '' : ', as is the average for weighted entries') + '.</p>';
+      out.innerHTML = html;
+    }
+    $('oc-go').addEventListener('click', run);
+    nEl.addEventListener('input', function () { entriesEl.disabled = parseInt(nEl.value, 10) >= 2; });
+    run();
+  })();
+  </script>
+  <script src="../site.js?v=5" defer></script>
+</body>
+</html>
