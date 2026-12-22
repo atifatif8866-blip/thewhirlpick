@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random Partner Generator: No Repeat Pairs | Whirlpick</title>
+  <meta name="description" content="Free random partner generator with no repeats. Paste a class list and get rounds of pairs or groups of 3–4 where nobody gets the same partner twice.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#6d28d9">
+  <link rel="canonical" href="https://thewhirlpick.com/random-pair-generator/">
+  <meta property="og:site_name" content="Whirlpick"><meta property="og:type" content="website"><meta property="og:title" content="Random Partner Generator With No Repeats"><meta property="og:description" content="Paste a class list and get several rounds of random partners or groups where nobody works with the same person twice. Free, no sign-up."><meta property="og:url" content="https://thewhirlpick.com/random-pair-generator/"><meta property="og:image" content="https://thewhirlpick.com/og-teams.jpg">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Random Partner Generator With No Repeats"><meta name="twitter:description" content="Paste a class list and get several rounds of random partners or groups where nobody works with the same person twice. Free, no sign-up."><meta name="twitter:image" content="https://thewhirlpick.com/og-teams.jpg">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css?v=5">
+  <script src="../site-config.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://thewhirlpick.com/random-pair-generator/#app", "name": "Random Partner Generator With No Repeats", "url": "https://thewhirlpick.com/random-pair-generator/", "description": "Free random partner and pair generator that makes several rounds of pairs or small groups where nobody is paired with the same person twice.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "isPartOf": {"@type": "WebSite", "name": "Whirlpick", "url": "https://thewhirlpick.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thewhirlpick.com/"}, {"@type": "ListItem", "position": 2, "name": "Random Partner Generator", "item": "https://thewhirlpick.com/random-pair-generator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does the generator stop partners from repeating?", "acceptedAnswer": {"@type": "Answer", "text": "For pairs it uses a round-robin schedule, the same method used to plan sports leagues, on a randomly shuffled list. Everyone meets a new partner each round, and with an even number of people you get one fewer round than people before any pair has to repeat. For groups of 3 or 4 it tries thousands of random arrangements for each round and keeps the one with the fewest repeated partners."}}, {"@type": "Question", "name": "What happens with an odd number of students?", "acceptedAnswer": {"@type": "Answer", "text": "You choose: either one group of three each round, or one person sits out. If someone sits out, a different person sits out each round until everyone has had a turn."}}, {"@type": "Question", "name": "How many rounds can I make without any repeats?", "acceptedAnswer": {"@type": "Answer", "text": "For pairs, one fewer round than the number of people when the number is even, so a class of 24 gets 23 rounds. With an odd number and someone sitting out, you get as many rounds as people. For groups of 3 or 4 the limit is lower, and the page tells you when a repeat could not be avoided."}}, {"@type": "Question", "name": "Are the names sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser. Your list is saved only on your own device so it is there next time."}}]}]}</script>
+  <style>
+  .rp-tool { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin: 16px 0 24px; }
+  .rp-tool label { font-weight: 700; display: block; margin: 0 0 6px; }
+  .rp-tool textarea { width: 100%; min-height: 180px; font: inherit; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg, #fff); color: inherit; box-sizing: border-box; }
+  .rp-row { display: flex; flex-wrap: wrap; gap: 14px; margin: 12px 0; align-items: flex-end; }
+  .rp-row > div { display: flex; flex-direction: column; }
+  .rp-row select, .rp-row input { font: inherit; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: inherit; }
+  .rp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .rp-actions button { border-radius: 999px; padding: 9px 16px; font-weight: 700; }
+  .rp-note { color: var(--muted); font-size: .9rem; margin: 8px 0 0; }
+  .rp-warn { background: var(--surface-2); border-radius: 10px; padding: 8px 12px; margin: 12px 0 0; font-size: .92rem; }
+  .rp-rounds { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+  .rp-round { border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
+  .rp-round h3 { margin: 0 0 6px; font-size: 1rem; }
+  .rp-round ol { margin: 0; padding-left: 1.3em; }
+  .rp-round li { margin: 2px 0; }
+  .rp-out { color: var(--muted); font-size: .9rem; margin: 6px 0 0; }
+  @media print { .topbar, .crumbs, .rp-form, .footer, .rp-hide-print, .author, .blog-cta { display: none !important; } .rp-tool { border: 0; padding: 0; } }
+  </style>
+<meta name="google-adsense-account" content="ca-pub-1254154132941998"></head>
+<body class="info">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar"><a class="brand" href="../"><img src="../favicon.svg" alt="" width="28" height="28"> Whirlpick</a><a class="back" href="../">← Back to the wheel</a></header>
+  <main class="page" id="main">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Random partner generator</li></ol></nav>
+    <article>
+    <h1>Random Partner Generator With No Repeats</h1>
+    <p class="lead">Paste your class or team list, choose pairs or small groups, and pick how many rounds you need. Every round is random, and <strong>nobody works with the same partner twice</strong> until there is no other way. Use it for think-pair-share, speed networking, lab partners, peer review or a doubles league. Free, with no sign-up.</p>
+
+    <section class="rp-tool" aria-label="Partner generator">
+      <div class="rp-form">
+        <label for="rp-names">Names (one per line)</label>
+        <textarea id="rp-names" spellcheck="false" placeholder="Aisha&#10;Ben&#10;Carlos&#10;Dana&#10;Elif&#10;Farid&#10;Grace&#10;Hiro"></textarea>
+        <div class="rp-row">
+          <div><label for="rp-size">Group size</label>
+            <select id="rp-size"><option value="2" selected>Pairs (2)</option><option value="3">Groups of 3</option><option value="4">Groups of 4</option></select></div>
+          <div><label for="rp-rounds">Rounds</label>
+            <input id="rp-rounds" type="number" min="1" max="60" value="5" inputmode="numeric" style="width:6em"></div>
+          <div><label for="rp-left">If someone is left over</label>
+            <select id="rp-left"><option value="join" selected>Add them to a group</option><option value="sit">They sit out (take turns)</option></select></div>
+        </div>
+        <div class="rp-actions">
+          <button type="button" class="primary" id="rp-go">Make rounds</button>
+          <button type="button" id="rp-copy" disabled>Copy as text</button>
+          <button type="button" id="rp-print" disabled>Print</button>
+        </div>
+        <p class="rp-note" id="rp-count">0 names</p>
+      </div>
+      <div id="rp-result" aria-live="polite"></div>
+    </section>
+
+    <h2 id="how-it-works">How the no-repeat partners work</h2>
+    <p>Most random pair tools shuffle the list again for every round. That is fair for one round, but over several rounds the same two people keep landing together. With 20 students and 5 rounds of shuffled pairs, the chance that at least one pair repeats is far higher than most teachers expect, because there are many pairs that could repeat.</p>
+    <p>This generator plans all the rounds together instead:</p>
+    <ul>
+      <li><strong>Pairs:</strong> it shuffles your list with your browser's secure random generator, then uses a <em>round-robin</em> schedule, the method sports leagues use so every team plays every other team once. Each round, everyone gets a partner they have not had yet. With an even number of people you get one fewer round than people before anything repeats: 23 rounds for a class of 24.</li>
+      <li><strong>Groups of 3 or 4:</strong> a perfect no-repeat schedule does not exist for most class sizes, so for each round the tool tries thousands of random arrangements and keeps the one with the fewest people who have already worked together. If a repeat cannot be avoided, it tells you how many.</li>
+      <li><strong>Odd numbers:</strong> choose whether the extra person joins a group, or sits out. Sitting out rotates, so nobody sits out twice before everyone has had a turn.</li>
+    </ul>
+
+    <h2 id="ideas">Ways to use rotating partners</h2>
+    <ul>
+      <li><strong>Think-pair-share across a unit:</strong> make 10 rounds at the start of the unit and use one round each lesson.</li>
+      <li><strong>Peer review:</strong> students swap drafts with a new reader every round, so each piece gets several different readers.</li>
+      <li><strong>Language speaking practice:</strong> short conversations with a new partner every few minutes, in the style of speed dating.</li>
+      <li><strong>Lab partners and projects:</strong> new groups of 3 for each project, without the same friends always together.</li>
+      <li><strong>Clubs and sports:</strong> a doubles ladder or a board game night where everyone plays with someone new.</li>
+      <li><strong>Work icebreakers:</strong> speed networking in a team meeting so people meet colleagues they rarely talk to.</li>
+    </ul>
+    <p>Need one random pick instead of a schedule? Spin the <a href="../name-wheel/">name wheel</a>, split one group with the <a href="../team-picker/">team picker</a>, or open a ready-made wheel from the <a href="../classroom-wheels/">40 classroom wheels</a>.</p>
+
+    <h2 id="faq">FAQ</h2>
+    <h3>How does the generator stop partners from repeating?</h3>
+    <p>For pairs it uses a round-robin schedule on a randomly shuffled list. Everyone meets a new partner each round. For groups of 3 or 4 it tries thousands of random arrangements for each round and keeps the one with the fewest repeated partners.</p>
+    <h3>What happens with an odd number of students?</h3>
+    <p>You choose: one group of three each round, or one person sits out. If someone sits out, a different person sits out each round until everyone has had a turn.</p>
+    <h3>How many rounds can I make without any repeats?</h3>
+    <p>For pairs, one fewer round than the number of people when the number is even, so a class of 24 gets 23 rounds. With an odd number and someone sitting out, you get as many rounds as people. For groups of 3 or 4 the limit is lower, and the page tells you when a repeat could not be avoided.</p>
+    <h3>Is it really random?</h3>
+    <p>Yes. The order of names is shuffled with <code>crypto.getRandomValues</code>, the same secure random source the Whirlpick wheel uses. We tested that source with <a href="../spin-wheel-fairness-study/">9 million spins</a>.</p>
+    <h3>Are the names sent anywhere?</h3>
+    <p>No. Everything runs in your browser. Your list is saved only on your own device so it is there next time.</p>
+
+    <p class="blog-cta"><a class="btn-link" href="../team-picker/">Need random teams instead? Try the team picker →</a></p>
+    <div class="author"><div class="av" aria-hidden="true">W</div><div><strong>Whirlpick Editorial Team</strong><br>We build, test and document every tool on this site. <a href="../about/">About us and how we test</a>.</div></div>
+    <h2>You might also like</h2>
+    <ul><li><a href="../wheel-odds-calculator/">Spin wheel odds calculator</a></li><li><a href="../blog/how-to-make-random-teams/">How to Make Fair Random Teams for Sports, Class and Work</a></li><li><a href="../classroom-wheels/">40 Free Classroom Spin Wheels</a></li></ul>
+    <p class="small">Published: <time datetime="2026-12-22">December 22, 2026</time></p>
+    </article>
+  </main>
+  <footer class="footer"><span>© 2026 Whirlpick</span><a href="../">Spin the Wheel</a><a href="../name-wheel/">Name Wheel</a><a href="../random-name-picker/">Random Name Picker</a><a href="../lucky-wheel/">Lucky Wheel</a><a href="../random-number-wheel/">Random Number Wheel</a><a href="../color-wheel/">Color Wheel</a><a href="../decision-wheel/">Decision Wheel</a><a href="../raffle-wheel/">Raffle Wheel</a><a href="../mystery-wheel/">Mystery Wheel</a><a href="../yes-or-no-wheel/">Yes or No Wheel</a><a href="../team-picker/">Team Picker</a><a href="../letter-wheel/">Letter Wheel</a><a href="../truth-or-dare-wheel/">Truth or Dare Wheel</a><a href="../wheel-spinners/">Wheel Spinners</a><a href="../name-pickers/">Name Pickers</a><a href="../blog/">Blog</a><a href="../embed-spin-wheel/">Embed a Wheel</a><a href="../classroom-wheels/">Classroom Wheels</a><a href="../spin-wheel-fairness-study/">Fairness Study</a><a href="../random-pair-generator/">Partner Generator</a><a href="../wheel-odds-calculator/">Odds Calculator</a><a href="../discord-bot/">Discord Bot</a><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy-policy/">Privacy</a><a href="../cookie-policy/">Cookie Policy</a><a href="../terms/">Terms</a><a href="../sitemap/">Sitemap</a><a href="../cookie-policy/" data-cookie-settings>Cookie settings</a><a href="../cookie-policy/" data-do-not-sell class="dns-link" hidden>Do Not Sell or Share My Personal Information</a></footer>
+  <script>
+  (function () {
+    var KEY = 'whirlpick-pairs-v1';
+    var $ = function (id) { return document.getElementById(id); };
+    var namesEl = $('rp-names'), sizeEl = $('rp-size'), roundsEl = $('rp-rounds'), leftEl = $('rp-left');
+    var out = $('rp-result'), copyBtn = $('rp-copy'), printBtn = $('rp-print'), countEl = $('rp-count');
+    var lastText = '';
+
+    function rand(n) { // unbiased integer in [0, n)
+      var lim = Math.floor(4294967296 / n) * n, a = new Uint32Array(1);
+      do { crypto.getRandomValues(a); } while (a[0] >= lim);
+      return a[0] % n;
+    }
+    function shuffle(arr) { for (var i = arr.length - 1; i > 0; i--) { var j = rand(i + 1), t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
+    function getNames() {
+      var seen = {}, list = [];
+      namesEl.value.split(/\r?\n/).forEach(function (s) { s = s.trim(); if (s && !seen[s.toLowerCase()]) { seen[s.toLowerCase()] = 1; list.push(s); } });
+      return list;
+    }
+    function updateCount() { var n = getNames().length; countEl.textContent = n + (n === 1 ? ' name' : ' names'); }
+    function key(a, b) { return a < b ? a + '|' + b : b + '|' + a; }
+
+    // Pairs: circle-method round robin on a shuffled list. Returns {rounds:[[groups]], sitOut:[name|null]}
+    function pairRounds(names, R, mode) {
+      var list = shuffle(names.slice()), odd = list.length % 2 === 1;
+      var BYE = null;
+      if (odd) list.push(BYE);
+      var n = list.length, fixed = list[0], rot = list.slice(1), rounds = [], sits = [];
+      for (var r = 0; r < R; r++) {
+        var arr = [fixed].concat(rot), groups = [], bye = null;
+        for (var i = 0; i < n / 2; i++) {
+          var a = arr[i], b = arr[n - 1 - i];
+          if (a === BYE) bye = b; else if (b === BYE) bye = a; else groups.push([a, b]);
+        }
+        if (bye !== null) {
+          if (mode === 'join' && groups.length) groups[rand(groups.length)].push(bye);
+          else if (mode === 'join') groups.push([bye]);
+        }
+        rounds.push(shuffle(groups)); sits.push(mode === 'sit' ? bye : null);
+        rot.unshift(rot.pop());
+      }
+      return { rounds: rounds, sitOut: sits };
+    }
+
+    // Groups of 3/4: per round, best of many random partitions by fewest repeated pairs.
+    function groupRounds(names, R, size, mode) {
+      var met = {}, rounds = [], sits = [], sitQueue = shuffle(names.slice()), satOut = {};
+      for (var r = 0; r < R; r++) {
+        var pool = names.slice(), sit = null;
+        if (mode === 'sit' && pool.length % size !== 0) {
+          var extra = pool.length % size, s = [];
+          for (var e = 0; e < extra; e++) {
+            if (!sitQueue.length) sitQueue = shuffle(names.slice());
+            s.push(sitQueue.shift());
+          }
+          pool = pool.filter(function (x) { return s.indexOf(x) < 0; }); sit = s.join(', ');
+        }
+        var best = null, bestScore = Infinity, tries = Math.min(4000, 400 + 40 * pool.length);
+        for (var t = 0; t < tries && bestScore > 0; t++) {
+          var p = shuffle(pool.slice()), groups = [];
+          var g = Math.max(1, Math.floor(p.length / size));
+          for (var i = 0; i < g; i++) groups.push(p.slice(i * size, i * size + size));
+          for (var k = g * size; k < p.length; k++) groups[(k - g * size) % g].push(p[k]);
+          var score = 0;
+          groups.forEach(function (gr) { for (var x = 0; x < gr.length; x++) for (var y = x + 1; y < gr.length; y++) if (met[key(gr[x], gr[y])]) score++; });
+          if (score < bestScore) { bestScore = score; best = groups; }
+        }
+        // Improve the best arrangement by swapping people between groups.
+        var cost = function (gr, skip, add) {
+          var c = 0; for (var x = 0; x < gr.length; x++) { if (x === skip) continue; if (met[key(gr[x], add)]) c++; } return c;
+        };
+        for (var it = 0; it < 6000 && bestScore > 0 && best.length > 1; it++) {
+          var gi = rand(best.length), gj = rand(best.length); if (gi === gj) continue;
+          var A = best[gi], B = best[gj], ai = rand(A.length), bi = rand(B.length), a = A[ai], b = B[bi];
+          var delta = cost(A, ai, b) + cost(B, bi, a) - cost(A, ai, a) - cost(B, bi, b);
+          if (delta < 0 || (delta === 0 && rand(4) === 0)) { A[ai] = b; B[bi] = a; bestScore += delta; }
+        }
+        best.forEach(function (gr) { for (var x = 0; x < gr.length; x++) for (var y = x + 1; y < gr.length; y++) met[key(gr[x], gr[y])] = 1; });
+        rounds.push(best); sits.push(sit);
+      }
+      return { rounds: rounds, sitOut: sits };
+    }
+
+    function countRepeats(rounds) {
+      var met = {}, rep = 0;
+      rounds.forEach(function (groups) { groups.forEach(function (gr) { for (var x = 0; x < gr.length; x++) for (var y = x + 1; y < gr.length; y++) { var k = key(gr[x], gr[y]); if (met[k]) rep++; met[k] = 1; } }); });
+      return rep;
+    }
+    function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+    function run() {
+      var names = getNames(), size = +sizeEl.value, R = Math.max(1, Math.min(60, parseInt(roundsEl.value, 10) || 1)), mode = leftEl.value;
+      roundsEl.value = R;
+      try { localStorage.setItem(KEY, JSON.stringify({ names: namesEl.value, size: size, rounds: R, mode: mode })); } catch (e) {}
+      if (names.length < size) { out.innerHTML = '<p class="rp-warn">Add at least ' + size + ' names.</p>'; copyBtn.disabled = printBtn.disabled = true; return; }
+      var res = size === 2 ? pairRounds(names, R, mode) : groupRounds(names, R, size, mode);
+      var reps = countRepeats(res.rounds), html = '', text = '';
+      var maxNoRepeat = size === 2 ? (names.length % 2 === 0 ? names.length - 1 : names.length) : null;
+      if (reps === 0) html += '<p class="rp-warn">No partner repeats in these ' + R + ' rounds.</p>';
+      else if (size === 2) html += '<p class="rp-warn">' + names.length + ' people can have at most ' + maxNoRepeat + ' rounds of pairs with no repeats. After that the schedule starts again, so ' + reps + ' partner pairing' + (reps === 1 ? ' repeats' : 's repeat') + '.</p>';
+      else html += '<p class="rp-warn">' + reps + ' partner pairing' + (reps === 1 ? ' repeats' : 's repeat') + ' over ' + R + ' rounds, the fewest the generator could find. Try fewer rounds or a different group size for none.</p>';
+      html += '<div class="rp-rounds">';
+      res.rounds.forEach(function (groups, r) {
+        html += '<div class="rp-round"><h3>Round ' + (r + 1) + '</h3><ol>';
+        text += 'Round ' + (r + 1) + '\n';
+        groups.forEach(function (gr) { html += '<li>' + gr.map(esc).join(' + ') + '</li>'; text += '  ' + gr.join(' + ') + '\n'; });
+        html += '</ol>';
+        if (res.sitOut[r]) { html += '<p class="rp-out">Sits out: ' + esc(res.sitOut[r]) + '</p>'; text += '  Sits out: ' + res.sitOut[r] + '\n'; }
+        html += '</div>'; text += '\n';
+      });
+      html += '</div><p class="rp-note rp-hide-print">Made with the random partner generator at thewhirlpick.com</p>';
+      out.innerHTML = html; lastText = text.trim() + '\n\nMade with https://thewhirlpick.com/random-pair-generator/';
+      copyBtn.disabled = printBtn.disabled = false;
+    }
+
+    try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) { namesEl.value = s.names || ''; sizeEl.value = String(s.size || 2); roundsEl.value = s.rounds || 5; leftEl.value = s.mode || 'join'; } } catch (e) {}
+    updateCount();
+    namesEl.addEventListener('input', updateCount);
+    $('rp-go').addEventListener('click', run);
+    printBtn.addEventListener('click', function () { window.print(); });
+    copyBtn.addEventListener('click', function () {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(lastText).then(function () { copyBtn.textContent = 'Copied!'; setTimeout(function () { copyBtn.textContent = 'Copy as text'; }, 1800); }, function () {});
+    });
+  })();
+  </script>
+  <script src="../site.js?v=5" defer></script>
+</body>
+</html>
