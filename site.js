@@ -141,6 +141,8 @@
     if (CFG.showDoNotSell) [].forEach.call(document.querySelectorAll('.dns-link'), function (x) { x.hidden = false; });
     contact();
     if (/[?&](stream|embed)=1/.test(location.search)) return;   // OBS overlay / embedded iframe: no banner
+    // Load the AdSense script on every page so Google can see it; ads stay non-personalised until the visitor accepts advertising cookies (Consent Mode default above).
+    if (CFG.adsense) script('adsense', 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(CFG.adsense), { crossorigin: 'anonymous' });
     if (CFG.consentRequired === false) { var all = {}; IDS.forEach(function (x) { all[x] = true; }); if (gpc) all.advertisement = false; apply(all); return; }
     var r = read(); if (r) { if (gpc) r.cats.advertisement = false; apply(r.cats); revisit(); } else banner();
   }
